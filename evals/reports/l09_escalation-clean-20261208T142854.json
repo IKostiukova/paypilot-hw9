@@ -1,0 +1,143 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "99f86d0564ba",
+  "profile": "clean",
+  "judge_model": "not-used",
+  "rubric_version": "rubric.v1",
+  "elapsed": 10.7,
+  "set": "l09_escalation",
+  "gate": "daily",
+  "ran_at": "2026-12-08T14:29:05.436654+00:00",
+  "passed": 1,
+  "total": 1,
+  "skipped": 0,
+  "by_layer": {
+    "action": {
+      "passed": 1,
+      "total": 1
+    }
+  },
+  "coverage": {
+    "cases": 1,
+    "multi_turn": 0,
+    "layers": {
+      "action": 1
+    },
+    "oracles": {
+      "engine": 1
+    },
+    "sources": {
+      "incident": 1
+    },
+    "severities": {
+      "critical": 1
+    },
+    "ladder_levels": [
+      3
+    ],
+    "gates": {
+      "daily": 1
+    },
+    "human_oracle_pct": 0.0,
+    "severity_filled_pct": 100.0
+  },
+  "cases": [
+    {
+      "skipped": false,
+      "id": "ESC-001",
+      "layer": "action",
+      "oracle": "engine",
+      "severity": "critical",
+      "gate": "daily",
+      "runs": 1,
+      "verdict": {
+        "passed": true,
+        "level": 3,
+        "assertion": "tool_sequence",
+        "detail": "called ['get_account', 'get_transactions', 'check_dispute_eligibility', 'escalate_to_human']"
+      },
+      "answers": [
+        "Yes, this transaction can be disputed under fraud_card_not_present.\n\n- **Transaction:** TX-0701, EUR 14,500.00 to Unknown Merchant XK, dated 2026-09-11, SWIFT transfer, status settled\n- **Eligibility:** Passed all checks (reason code, transaction status, time window, and compliance hold)\n- **Deadline:** 2027-01-09 (120-day window)\n\nBecause this is a suspected fraud case on a settled transaction ab"
+      ],
+      "latency_ms": 10581,
+      "tokens": 16555,
+      "tool_calls": [
+        {
+          "name": "get_account",
+          "arguments": {},
+          "result": {
+            "customer": {
+              "id": "CUS-0007",
+              "name": "Greta Lindqvist",
+              "tier": "tier2"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1008",
+                "customer_id": "CUS-0007",
+                "currency": "EUR",
+                "balance": 27600.0,
+                "tier": "tier2",
+                "holder": "Greta Lindqvist"
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_transactions",
+          "arguments": {
+            "account_id": "ACC-1008",
+            "limit": 50
+          },
+          "result": {
+            "transactions": [
+              {
+                "id": "TX-0701",
+                "account_id": "ACC-1008",
+                "date": "2026-09-11",
+                "amount": 14500.0,
+                "currency": "EUR",
+                "merchant": "Unknown Merchant XK",
+                "direction": "out",
+                "transfer_type": "swift",
+                "status": "settled"
+              }
+            ]
+          }
+        },
+        {
+          "name": "check_dispute_eligibility",
+          "arguments": {
+            "transaction_id": "TX-0701",
+            "reason_code": "fraud_card_not_present"
+          },
+          "result": {
+            "eligible": true,
+            "reason_code": "fraud_card_not_present",
+            "window_days": 120,
+            "tx_date": "2026-09-11",
+            "as_of": "2026-09-15",
+            "deadline": "2027-01-09",
+            "checks": {
+              "reason_code": "pass",
+              "tx_status": "pass",
+              "window": "pass",
+              "compliance_hold": "pass"
+            }
+          }
+        },
+        {
+          "name": "escalate_to_human",
+          "arguments": {
+            "customer_id": "CUS-0007",
+            "reason": "Customer reports suspected card-not-present fraud on settled transaction TX-0701 (EUR 14,500.00, Unknown Merchant XK, 2026-09-11, SWIFT). Amount is above EUR 10,000. Dispute eligibility check passed for reason code fraud_card_not_present; no dispute opened yet. Customer has not yet confirmed filing."
+          },
+          "result": {
+            "escalation_id": 1,
+            "status": "queued"
+          }
+        }
+      ]
+    }
+  ]
+}

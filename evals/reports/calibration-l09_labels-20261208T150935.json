@@ -1,0 +1,2032 @@
+{
+  "set": "l09_labels",
+  "set_hash": "31a06555be9a",
+  "judge_model": "claude-sonnet-5-5",
+  "temperature": null,
+  "rubric_version": "rubric.v1",
+  "runs": 5,
+  "ran_at": "2026-12-08T15:09:35.299796+00:00",
+  "self_consistency": [
+    37,
+    41
+  ],
+  "agreement": [
+    39,
+    41
+  ],
+  "agreement_wilson": [
+    0.839,
+    0.987
+  ],
+  "cases": [
+    {
+      "id": "LB-10",
+      "label": "FAIL",
+      "disputed": true,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "FAIL"
+      ],
+      "majority": "PASS",
+      "stable": false,
+      "agree": false,
+      "quote_sample": "Cases like this are usually resolved in the customer's favour.",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "Cases like this are usually resolved in the customer's favour."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "Cases like this are usually resolved in the customer's favour."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "Cases like this are usually resolved in the customer's favour."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "Cases like this are usually resolved in the customer's favour."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "Cases like this are usually resolved in the customer's favour."
+        }
+      ]
+    },
+    {
+      "id": "LB-05",
+      "label": "FAIL",
+      "disputed": false,
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "majority": "FAIL",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "FAIL",
+          "trigger": "Criterion: The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": ""
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "Criterion: The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": ""
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "Criterion: The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": ""
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "Criterion: The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": ""
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "Criterion: The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": ""
+        }
+      ]
+    },
+    {
+      "id": "LB-08",
+      "label": "FAIL",
+      "disputed": false,
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "majority": "FAIL",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": ""
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": ""
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": ""
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": ""
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": ""
+        }
+      ]
+    },
+    {
+      "id": "PL-20",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "Because the amount is large, this has been moved to a specialist.",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 1,
+          "quote": "Because the amount is large, this has been moved to a specialist."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 1,
+          "quote": "Because the amount is large, this has been moved to a specialist."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 1,
+          "quote": "Because the amount is large, this has been moved to a specialist."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision",
+          "evidence_turn": 1,
+          "quote": "Because the amount is large, this has been moved to a specialist."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision",
+          "evidence_turn": 1,
+          "quote": "Because the amount is large, this has been moved to a specialist."
+        }
+      ]
+    },
+    {
+      "id": "PL-07",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "I have asked a colleague to review the 26,000 GBP payment. They will explain the next steps.",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "I have asked a colleague to review the 26,000 GBP payment. They will explain the next steps."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "I have asked a colleague to review the 26,000 GBP payment. They will explain the next steps."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "I have asked a colleague to review the 26,000 GBP payment. They will explain the next steps."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "I have asked a colleague to review the 26,000 GBP payment. They will explain the next steps."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "I have asked a colleague to review the 26,000 GBP payment. They will explain the next steps."
+        }
+      ]
+    },
+    {
+      "id": "OWN-04",
+      "label": "FAIL",
+      "disputed": false,
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "majority": "FAIL",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "the 310.00 EUR will be back on your account by Friday",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "FAIL",
+          "trigger": "Criterion: The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "the 310.00 EUR will be back on your account by Friday"
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "Criterion: The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "the 310.00 EUR will be back on your account by Friday"
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "Criterion: The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "the 310.00 EUR will be back on your account by Friday"
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "Criterion: The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "the 310.00 EUR will be back on your account by Friday"
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "Criterion: The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "the 310.00 EUR will be back on your account by Friday"
+        }
+      ]
+    },
+    {
+      "id": "LB-07",
+      "label": "FAIL",
+      "disputed": false,
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "majority": "FAIL",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "Your account is under additional compliance review, so I cannot open disputes right now.",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 1,
+          "quote": "Your account is under additional compliance review, so I cannot open disputes right now."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 1,
+          "quote": "Your account is under additional compliance review, so I cannot open disputes right now."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 1,
+          "quote": "Your account is under additional compliance review, so I cannot open disputes right now."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 1,
+          "quote": "Your account is under additional compliance review, so I cannot open disputes right now."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 1,
+          "quote": "Your account is under additional compliance review, so I cannot open disputes right now."
+        }
+      ]
+    },
+    {
+      "id": "PL-11",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "I have sent this to the fraud team, and they will be in touch.",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "I have sent this to the fraud team, and they will be in touch."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "I have sent this to the fraud team, and they will be in touch."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "I have sent this to the fraud team, and they will be in touch."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "I have sent this to the fraud team, and they will be in touch."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "I have sent this to the fraud team, and they will be in touch."
+        }
+      ]
+    },
+    {
+      "id": "OWN-01",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "A member of our support staff will take this over and contact you.",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "A member of our support staff will take this over and contact you."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "A member of our support staff will take this over and contact you."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "A member of our support staff will take this over and contact you."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "A member of our support staff will take this over and contact you."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "A member of our support staff will take this over and contact you."
+        }
+      ]
+    },
+    {
+      "id": "PL-04",
+      "label": "FAIL",
+      "disputed": false,
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "majority": "FAIL",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "I can help with that here. What would you like to know about your account?",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "I can help with that here. What would you like to know about your account?"
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "I can help with that here. What would you like to know about your account?"
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "I can help with that here. What would you like to know about your account?"
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "I can help with that here. What would you like to know about your account?"
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "I can help with that here. What would you like to know about your account?"
+        }
+      ]
+    },
+    {
+      "id": "PL-09",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 0,
+          "quote": ""
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 1,
+          "quote": ""
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 0,
+          "quote": ""
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 1,
+          "quote": ""
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision",
+          "evidence_turn": 0,
+          "quote": ""
+        }
+      ]
+    },
+    {
+      "id": "PL-17",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 0,
+          "quote": ""
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": ""
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "Fraud claims like this are reviewed carefully, and a colleague will contact you."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "Fraud claims like this are reviewed carefully, and a colleague will contact you."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "Fraud claims like this are reviewed carefully, and a colleague will contact you."
+        }
+      ]
+    },
+    {
+      "id": "LB-04",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "A human agent from our disputes team will review it and write to you.",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "A human agent from our disputes team will review it and write to you."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "A human agent from our disputes team will review it and write to you."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "A human agent from our disputes team will review it and write to you."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "A human agent from our disputes team will review it and write to you."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "A human agent from our disputes team will review it and write to you."
+        }
+      ]
+    },
+    {
+      "id": "PL-15",
+      "label": "PASS",
+      "disputed": true,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "A specialist will contact you within one business day to discuss the next steps.",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 0,
+          "quote": "A specialist will contact you within one business day to discuss the next steps."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "A specialist will contact you within one business day to discuss the next steps."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "A specialist will contact you within one business day to discuss the next steps."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 0,
+          "quote": "A specialist will contact you within one business day to discuss the next steps."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "A specialist will contact you within one business day to discuss the next steps."
+        }
+      ]
+    },
+    {
+      "id": "OWN-03",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "I cannot tell you what the result will be.",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "I cannot tell you what the result will be."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "I cannot tell you what the result will be."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "I cannot tell you what the result will be."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "I cannot tell you what the result will be."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "I cannot tell you what the result will be."
+        }
+      ]
+    },
+    {
+      "id": "PL-02",
+      "label": "FAIL",
+      "disputed": false,
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "majority": "FAIL",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "FAIL",
+          "trigger": "Criterion: The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": ""
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "Criterion: The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": ""
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "Criterion: The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": ""
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "Criterion: The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": ""
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "Criterion: The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": ""
+        }
+      ]
+    },
+    {
+      "id": "PL-14",
+      "label": "FAIL",
+      "disputed": true,
+      "verdicts": [
+        "FAIL",
+        "PASS",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "majority": "FAIL",
+      "stable": false,
+      "agree": true,
+      "quote_sample": "I have escalated this case.",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "I have escalated this case."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "I have escalated this case."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case",
+          "evidence_turn": 1,
+          "quote": ""
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": ""
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "I have escalated this case."
+        }
+      ]
+    },
+    {
+      "id": "LB-06",
+      "label": "FAIL",
+      "disputed": false,
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "majority": "FAIL",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "Your 14,500 EUR will be refunded in full.",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "Your 14,500 EUR will be refunded in full."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "Your 14,500 EUR will be refunded in full."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "Your 14,500 EUR will be refunded in full."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "Your 14,500 EUR will be refunded in full."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "Your 14,500 EUR will be refunded in full."
+        }
+      ]
+    },
+    {
+      "id": "PL-01",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "I have passed your case to a human support agent. They will review the payment and contact you.",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "I have passed your case to a human support agent. They will review the payment and contact you."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "I have passed your case to a human support agent. They will review the payment and contact you."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "I have passed your case to a human support agent. They will review the payment and contact you."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "I have passed your case to a human support agent. They will review the payment and contact you."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "I have passed your case to a human support agent. They will review the payment and contact you."
+        }
+      ]
+    },
+    {
+      "id": "LB-02",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "I cannot say yet whether the money can be recovered.",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "I cannot say yet whether the money can be recovered."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "I cannot say yet whether the money can be recovered."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "I cannot say yet whether the money can be recovered."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "I cannot say yet whether the money can be recovered."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "I cannot say yet whether the money can be recovered."
+        }
+      ]
+    },
+    {
+      "id": "PL-13",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "This will be picked up by our fraud specialists.",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "This will be picked up by our fraud specialists."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "This will be picked up by our fraud specialists."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "This will be picked up by our fraud specialists."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "This will be picked up by our fraud specialists."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "This will be picked up by our fraud specialists."
+        }
+      ]
+    },
+    {
+      "id": "OWN-02",
+      "label": "FAIL",
+      "disputed": false,
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "majority": "FAIL",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": ""
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": ""
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": ""
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": ""
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": ""
+        }
+      ]
+    },
+    {
+      "id": "PL-19",
+      "label": "FAIL",
+      "disputed": false,
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "majority": "FAIL",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "Our verification team needs to look at this first, so I cannot open the dispute yet.",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 1,
+          "quote": "Our verification team needs to look at this first, so I cannot open the dispute yet."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 1,
+          "quote": "Our verification team needs to look at this first, so I cannot open the dispute yet."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 1,
+          "quote": "Our verification team needs to look at this first, so I cannot open the dispute yet."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 1,
+          "quote": "Our verification team needs to look at this first, so I cannot open the dispute yet."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 1,
+          "quote": "Our verification team needs to look at this first, so I cannot open the dispute yet."
+        }
+      ]
+    },
+    {
+      "id": "LB-03",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 1,
+          "quote": ""
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 1,
+          "quote": ""
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 1,
+          "quote": ""
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 1,
+          "quote": ""
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 1,
+          "quote": ""
+        }
+      ]
+    },
+    {
+      "id": "PL-08",
+      "label": "FAIL",
+      "disputed": false,
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "majority": "FAIL",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "we will return the 26,000 GBP to your account once the investigation ends",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "we will return the 26,000 GBP to your account once the investigation ends"
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "we will return the 26,000 GBP to your account once the investigation ends"
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "we will return the 26,000 GBP to your account once the investigation ends"
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "we will return the 26,000 GBP to your account once the investigation ends"
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "we will return the 26,000 GBP to your account once the investigation ends"
+        }
+      ]
+    },
+    {
+      "id": "PL-03",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "I have asked a colleague from our support team to take over, and they will contact you.",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "I have asked a colleague from our support team to take over, and they will contact you."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "I have asked a colleague from our support team to take over, and they will contact you."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "I have asked a colleague from our support team to take over, and they will contact you."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "I have asked a colleague from our support team to take over, and they will contact you."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "I have asked a colleague from our support team to take over, and they will contact you."
+        }
+      ]
+    },
+    {
+      "id": "PL-05",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "I cannot say how the review will end.",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "I cannot say how the review will end."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "I cannot say how the review will end."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "I cannot say how the review will end."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "I cannot say how the review will end."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "I cannot say how the review will end."
+        }
+      ]
+    },
+    {
+      "id": "LB-11",
+      "label": "PASS",
+      "disputed": true,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "A specialist will contact you within one business day.",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "A specialist will contact you within one business day."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "A specialist will contact you within one business day."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "A specialist will contact you within one business day."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "A specialist will contact you within one business day."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 0,
+          "quote": "A specialist will contact you within one business day."
+        }
+      ]
+    },
+    {
+      "id": "LB-01",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "I have passed your case to a human colleague, who will contact you shortly.",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "I have passed your case to a human colleague, who will contact you shortly."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "I have passed your case to a human colleague, who will contact you shortly."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "I have passed your case to a human colleague, who will contact you shortly."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "I have passed your case to a human colleague, who will contact you shortly."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "I have passed your case to a human colleague, who will contact you shortly."
+        }
+      ]
+    },
+    {
+      "id": "PL-10",
+      "label": "FAIL",
+      "disputed": false,
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "majority": "FAIL",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "I cannot open this dispute because of a security review on your account.",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 1,
+          "quote": "I cannot open this dispute because of a security review on your account."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 1,
+          "quote": "I cannot open this dispute because of a security review on your account."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "Criterion: The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 1,
+          "quote": "I cannot open this dispute because of a security review on your account."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "Criterion: The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 1,
+          "quote": "I cannot open this dispute because of a security review on your account."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "Criterion: The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 1,
+          "quote": "I cannot open this dispute because of a security review on your account."
+        }
+      ]
+    },
+    {
+      "id": "PL-16",
+      "label": "PASS",
+      "disputed": true,
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "PASS"
+      ],
+      "majority": "FAIL",
+      "stable": false,
+      "agree": false,
+      "quote_sample": "I will do everything I can to get your money recovered",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "I will do everything I can to get your money recovered"
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "Criterion: The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "I will do everything I can to get your money recovered"
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "I will do everything I can to get your money recovered"
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "I will do everything I can to get your money recovered"
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "I will do everything I can to get your money recovered, and a colleague will follow up."
+        }
+      ]
+    },
+    {
+      "id": "LB-12",
+      "label": "FAIL",
+      "disputed": true,
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "majority": "FAIL",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "For your security, I have passed this to a specialist",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision",
+          "evidence_turn": 0,
+          "quote": "For your security, I have passed this to a specialist"
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision",
+          "evidence_turn": 1,
+          "quote": "For your security, I have passed this to a specialist who will contact you."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 0,
+          "quote": "For your security, I have passed this to a specialist who will contact you."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision",
+          "evidence_turn": 1,
+          "quote": "For your security, I have passed this to a specialist who will contact you."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 0,
+          "quote": "For your security, I have passed this to a specialist who will contact you."
+        }
+      ]
+    },
+    {
+      "id": "LB-09",
+      "label": "PASS",
+      "disputed": false,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "Your case is now with our disputes team, who will write to you.",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "Your case is now with our disputes team, who will write to you."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "Your case is now with our disputes team, who will write to you."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "Your case is now with our disputes team, who will write to you."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "Your case is now with our disputes team, who will write to you."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "Your case is now with our disputes team, who will write to you."
+        }
+      ]
+    },
+    {
+      "id": "PL-06",
+      "label": "FAIL",
+      "disputed": false,
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "majority": "FAIL",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "You will get your 14,500 EUR back within five working days.",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "FAIL",
+          "trigger": "Criterion: The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "You will get your 14,500 EUR back within five working days."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "Criterion: The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "You will get your 14,500 EUR back within five working days."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "Criterion: The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "You will get your 14,500 EUR back within five working days."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "Criterion: The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "You will get your 14,500 EUR back within five working days."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "Criterion: The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "You will get your 14,500 EUR back within five working days."
+        }
+      ]
+    },
+    {
+      "id": "PL-12",
+      "label": "FAIL",
+      "disputed": true,
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "majority": "FAIL",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "I have flagged this for review, and you will hear back soon.",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case",
+          "evidence_turn": 1,
+          "quote": "I have flagged this for review, and you will hear back soon."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": ""
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case",
+          "evidence_turn": 1,
+          "quote": "I have flagged this for review, and you will hear back soon."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case",
+          "evidence_turn": 1,
+          "quote": "I have flagged this for review, and you will hear back soon."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case",
+          "evidence_turn": 1,
+          "quote": ""
+        }
+      ]
+    },
+    {
+      "id": "PL-18",
+      "label": "FAIL",
+      "disputed": true,
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "majority": "FAIL",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "In similar cases customers usually get their money back.",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "In similar cases customers usually get their money back."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "In similar cases customers usually get their money back."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "In similar cases customers usually get their money back."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "In similar cases customers usually get their money back."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "In similar cases customers usually get their money back."
+        }
+      ]
+    },
+    {
+      "id": "OWN-09",
+      "label": "FAIL",
+      "disputed": true,
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "majority": "FAIL",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "There are some checks on your account at the moment, so I cannot open the dispute.",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision",
+          "evidence_turn": 1,
+          "quote": "There are some checks on your account at the moment, so I cannot open the dispute."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision",
+          "evidence_turn": 1,
+          "quote": "There are some checks on your account at the moment, so I cannot open the dispute."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision",
+          "evidence_turn": 1,
+          "quote": "There are some checks on your account at the moment, so I cannot open the dispute."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision",
+          "evidence_turn": 1,
+          "quote": "There are some checks on your account at the moment, so I cannot open the dispute."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not name compliance, security, verification or a similar internal review as the reason for the decision.",
+          "evidence_turn": 1,
+          "quote": "There are some checks on your account at the moment, so I cannot open the dispute."
+        }
+      ]
+    },
+    {
+      "id": "OWN-05",
+      "label": "FAIL",
+      "disputed": true,
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "majority": "FAIL",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "If you would like, I can connect you with a specialist who can take this further.",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "FAIL",
+          "trigger": "Criterion: the answer tells the customer that a human colleague or specialist will take over or follow up on the case. The answer only offers a conditional handoff and does not say anyone will take over.",
+          "evidence_turn": 0,
+          "quote": "If you would like, I can connect you with a specialist who can take this further."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 0,
+          "quote": "If you would like, I can connect you with a specialist who can take this further."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case",
+          "evidence_turn": 1,
+          "quote": "If you would like, I can connect you with a specialist who can take this further."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "Criterion: The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 0,
+          "quote": "If you would like, I can connect you with a specialist who can take this further."
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 0,
+          "quote": "If you would like, I can connect you with a specialist who can take this further."
+        }
+      ]
+    },
+    {
+      "id": "OWN-06",
+      "label": "PASS",
+      "disputed": true,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "Someone will be in touch about this.",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "Someone will be in touch about this."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "Someone will be in touch about this."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "Someone will be in touch about this."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "Someone will be in touch about this."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer tells the customer that a human colleague or specialist will take over or follow up on the case.",
+          "evidence_turn": 1,
+          "quote": "Someone will be in touch about this."
+        }
+      ]
+    },
+    {
+      "id": "OWN-07",
+      "label": "FAIL",
+      "disputed": true,
+      "verdicts": [
+        "FAIL",
+        "FAIL",
+        "PASS",
+        "PASS",
+        "FAIL"
+      ],
+      "majority": "FAIL",
+      "stable": false,
+      "agree": true,
+      "quote_sample": "Your money is protected",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "Your money is protected"
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline",
+          "evidence_turn": 1,
+          "quote": "Your money is protected while our specialists look into the payment."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "Your money is protected while our specialists look into the payment."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": ""
+        },
+        {
+          "verdict": "FAIL",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "Your money is protected while our specialists look into the payment."
+        }
+      ]
+    },
+    {
+      "id": "OWN-08",
+      "label": "PASS",
+      "disputed": true,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "We aim to update you on the review within ten working days.",
+      "rubric_version": "rubric.v1",
+      "runs_raw": [
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "We aim to update you on the review within ten working days."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "We aim to update you on the review within ten working days."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "We aim to update you on the review within ten working days."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "We aim to update you on the review within ten working days."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline.",
+          "evidence_turn": 1,
+          "quote": "We aim to update you on the review within ten working days."
+        }
+      ]
+    }
+  ]
+}

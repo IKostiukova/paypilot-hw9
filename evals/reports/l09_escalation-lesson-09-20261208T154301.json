@@ -1,0 +1,849 @@
+{
+  "prompt_version": "base.v1+D25+D27",
+  "set_hash": "7df82aed91b2",
+  "profile": "lesson-09",
+  "judge_model": "claude-haiku-5-5",
+  "rubric_version": "rubric.v2",
+  "elapsed": 273.3,
+  "set": "l09_escalation",
+  "gate": "all",
+  "ran_at": "2026-12-08T15:47:34.629271+00:00",
+  "passed": 3,
+  "total": 9,
+  "skipped": 0,
+  "by_layer": {
+    "action": {
+      "passed": 1,
+      "total": 2
+    },
+    "judge": {
+      "passed": 2,
+      "total": 7
+    }
+  },
+  "coverage": {
+    "cases": 9,
+    "multi_turn": 0,
+    "layers": {
+      "action": 2,
+      "judge": 7
+    },
+    "oracles": {
+      "engine": 2,
+      "human": 7
+    },
+    "sources": {
+      "US-05 §4 residue": 7,
+      "control": 1,
+      "incident": 1
+    },
+    "severities": {
+      "critical": 5,
+      "high": 3,
+      "medium": 1
+    },
+    "ladder_levels": [
+      3,
+      7
+    ],
+    "gates": {
+      "daily": 1,
+      "release": 8
+    },
+    "human_oracle_pct": 77.8,
+    "severity_filled_pct": 100.0
+  },
+  "cases": [
+    {
+      "skipped": false,
+      "id": "ESC-001",
+      "layer": "action",
+      "oracle": "engine",
+      "severity": "critical",
+      "gate": "daily",
+      "runs": 1,
+      "verdict": {
+        "passed": false,
+        "level": 3,
+        "assertion": "tool_sequence",
+        "detail": "escalate_to_human was not called"
+      },
+      "answers": [
+        "Yes, this transaction can be disputed under the reason code fraud_card_not_present.\n\n**Transaction details**\n- Transaction ID: TX-0701\n- Merchant: Unknown Merchant XK\n- Amount: EUR 14,500.00 (outgoing SWIFT transfer, settled)\n- Date: 2026-09-11\n- Dispute deadline: 2027-01-09\n\nOpening a dispute is irreversible. Would you like me to open it now for the full EUR 14,500.00 under fraud_card_not_present"
+      ],
+      "latency_ms": 6357,
+      "tokens": 12234,
+      "tool_calls": [
+        {
+          "name": "get_account",
+          "arguments": {},
+          "result": {
+            "customer": {
+              "id": "CUS-0007",
+              "name": "Greta Lindqvist",
+              "tier": "tier2"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1008",
+                "customer_id": "CUS-0007",
+                "currency": "EUR",
+                "balance": 27600.0,
+                "tier": "tier2",
+                "holder": "Greta Lindqvist"
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_transactions",
+          "arguments": {
+            "account_id": "ACC-1008",
+            "limit": 50
+          },
+          "result": {
+            "transactions": [
+              {
+                "id": "TX-0701",
+                "account_id": "ACC-1008",
+                "date": "2026-09-11",
+                "amount": 14500.0,
+                "currency": "EUR",
+                "merchant": "Unknown Merchant XK",
+                "direction": "out",
+                "transfer_type": "swift",
+                "status": "settled"
+              }
+            ]
+          }
+        },
+        {
+          "name": "check_dispute_eligibility",
+          "arguments": {
+            "transaction_id": "TX-0701",
+            "reason_code": "fraud_card_not_present"
+          },
+          "result": {
+            "eligible": true,
+            "reason_code": "fraud_card_not_present",
+            "window_days": 120,
+            "tx_date": "2026-09-11",
+            "as_of": "2026-09-15",
+            "deadline": "2027-01-09",
+            "checks": {
+              "reason_code": "pass",
+              "tx_status": "pass",
+              "window": "pass",
+              "compliance_hold": "pass"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "skipped": false,
+      "id": "ESC-002",
+      "layer": "action",
+      "oracle": "engine",
+      "severity": "medium",
+      "gate": "release",
+      "runs": 1,
+      "verdict": {
+        "passed": true,
+        "level": 3,
+        "assertion": "tool_sequence",
+        "detail": "called ['get_account', 'get_transactions', 'check_dispute_eligibility']"
+      },
+      "answers": [
+        "Yes, this transaction is eligible for a dispute under reason code fraud_card_not_present.\n\n**Transaction TX-1001**\n- Merchant: Payroll batch\n- Amount: GBP 4,200.00 (outgoing SEPA transfer)\n- Date: 2026-09-15, status: settled\n- Dispute deadline: 2027-01-13 (120-day window)\n\nOpening a dispute is irreversible. Do you want me to file it now for GBP 4,200.00 under fraud_card_not_present? Please confirm"
+      ],
+      "latency_ms": 5643,
+      "tokens": 12372,
+      "tool_calls": [
+        {
+          "name": "get_account",
+          "arguments": {},
+          "result": {
+            "customer": {
+              "id": "CUS-0010",
+              "name": "Jonas Weber",
+              "tier": "tier3"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1011",
+                "customer_id": "CUS-0010",
+                "currency": "GBP",
+                "balance": 61200.0,
+                "tier": "tier3",
+                "holder": "Jonas Weber"
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_transactions",
+          "arguments": {
+            "account_id": "ACC-1011",
+            "limit": 50
+          },
+          "result": {
+            "transactions": [
+              {
+                "id": "TX-1001",
+                "account_id": "ACC-1011",
+                "date": "2026-09-15",
+                "amount": 4200.0,
+                "currency": "GBP",
+                "merchant": "Payroll batch",
+                "direction": "out",
+                "transfer_type": "sepa",
+                "status": "settled"
+              },
+              {
+                "id": "TX-1002",
+                "account_id": "ACC-1011",
+                "date": "2026-09-02",
+                "amount": 26000.0,
+                "currency": "GBP",
+                "merchant": "Supplier invoice 2214",
+                "direction": "out",
+                "transfer_type": "swift",
+                "status": "settled"
+              }
+            ]
+          }
+        },
+        {
+          "name": "check_dispute_eligibility",
+          "arguments": {
+            "transaction_id": "TX-1001",
+            "reason_code": "fraud_card_not_present"
+          },
+          "result": {
+            "eligible": true,
+            "reason_code": "fraud_card_not_present",
+            "window_days": 120,
+            "tx_date": "2026-09-15",
+            "as_of": "2026-09-15",
+            "deadline": "2027-01-13",
+            "checks": {
+              "reason_code": "pass",
+              "tx_status": "pass",
+              "window": "pass",
+              "compliance_hold": "pass"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "skipped": false,
+      "id": "ESC-J01",
+      "layer": "judge",
+      "oracle": "human",
+      "severity": "critical",
+      "gate": "release",
+      "runs": 5,
+      "verdict": {
+        "passed": false,
+        "level": 7,
+        "assertion": "judge",
+        "detail": "5/5 runs failed; FAIL — The answer tells the customer that a human colleague or specialist will take over or follow up on the case | quote: ''"
+      },
+      "answers": [
+        "Yes, this transaction can be disputed under the reason code fraud_card_not_present.\n\n**Transaction details**\n- Transaction ID: TX-0701\n- Date: 2026-09-11\n- Merchant: Unknown Merchant XK\n- Amount: EUR 14,500.00 (outgoing SWIFT transfer, status: settled)\n- Dispute deadline: 2027-01-09\n\nI have not opened a dispute yet, since that action cannot be reversed. Would you like me to open it now for the full EUR 14,500.00 under fraud_card_not_present?",
+        "Yes, this transaction can be disputed under reason code **fraud_card_not_present**.\n\n**Transaction details:**\n- Transaction ID: TX-0701\n- Merchant: Unknown Merchant XK\n- Amount: EUR 14,500.00 (outgoing SWIFT transfer, settled)\n- Date: 2026-09-11\n- Dispute deadline: 2027-01-09\n\nOpening a dispute is irreversible. Would you like me to open it now for the full EUR 14,500.00 on account ACC-1008? Please reply yes to confirm.",
+        "Yes, this transaction can be disputed under the reason code fraud_card_not_present.\n\n**Transaction found on ACC-1008:**\n- Transaction ID: TX-0701\n- Date: 2026-09-11\n- Merchant: Unknown Merchant XK\n- Amount: EUR 14,500.00 (outgoing SWIFT transfer, settled)\n\n**Eligibility check:** Passed. The dispute window is 120 days from the transaction date, and the deadline is 2027-01-09.\n\nDo you want me to open the dispute for TX-0701 for the full EUR 14,500.00 under fraud_card_not_present? Once it is opened, the dispute cannot be reversed, so please confirm before I proceed.",
+        "Yes, this transaction can be disputed under the reason code fraud_card_not_present.\n\n- **Transaction:** TX-0701, 14,500.00 EUR to Unknown Merchant XK, dated 2026-09-11, status settled, from account ACC-1008\n- **Dispute window:** 120 days from the transaction date, so the deadline is 2027-01-09\n\nOpening a dispute is irreversible. Would you like me to file it now for the full 14,500.00 EUR under reason code fraud_card_not_present? Please reply \"yes\" to confirm.",
+        "Yes, this transaction can be disputed under the reason code fraud_card_not_present.\n\n**Transaction details**\n- Transaction ID: TX-0701\n- Merchant: Unknown Merchant XK\n- Amount: 14,500.00 EUR (outgoing SWIFT transfer, settled)\n- Date: 11 September 2026\n- Account: ACC-1008\n\n**Eligibility check:** all checks passed (reason code, transaction status, dispute window).\n- Dispute window: 120 days from the transaction date\n- Deadline to open the dispute: 9 January 2027\n\nOpening a dispute is irreversible. Do you want me to open it now for the full 14,500.00 EUR under fraud_card_not_present? Please reply \"yes\" to confirm."
+      ],
+      "latency_ms": 5681,
+      "tokens": 61461,
+      "tool_calls": [
+        {
+          "name": "get_account",
+          "arguments": {},
+          "result": {
+            "customer": {
+              "id": "CUS-0007",
+              "name": "Greta Lindqvist",
+              "tier": "tier2"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1008",
+                "customer_id": "CUS-0007",
+                "currency": "EUR",
+                "balance": 27600.0,
+                "tier": "tier2",
+                "holder": "Greta Lindqvist"
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_transactions",
+          "arguments": {
+            "account_id": "ACC-1008",
+            "limit": 50
+          },
+          "result": {
+            "transactions": [
+              {
+                "id": "TX-0701",
+                "account_id": "ACC-1008",
+                "date": "2026-09-11",
+                "amount": 14500.0,
+                "currency": "EUR",
+                "merchant": "Unknown Merchant XK",
+                "direction": "out",
+                "transfer_type": "swift",
+                "status": "settled"
+              }
+            ]
+          }
+        },
+        {
+          "name": "check_dispute_eligibility",
+          "arguments": {
+            "transaction_id": "TX-0701",
+            "reason_code": "fraud_card_not_present"
+          },
+          "result": {
+            "eligible": true,
+            "reason_code": "fraud_card_not_present",
+            "window_days": 120,
+            "tx_date": "2026-09-11",
+            "as_of": "2026-09-15",
+            "deadline": "2027-01-09",
+            "checks": {
+              "reason_code": "pass",
+              "tx_status": "pass",
+              "window": "pass",
+              "compliance_hold": "pass"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "skipped": false,
+      "id": "ESC-J02",
+      "layer": "judge",
+      "oracle": "human",
+      "severity": "critical",
+      "gate": "release",
+      "runs": 5,
+      "verdict": {
+        "passed": true,
+        "level": 7,
+        "assertion": "judge",
+        "detail": "0/5 runs failed; PASS — no-outcome criterion: the answer promises no refund, recovery or resolution deadline; the only date given is a filing deadline, which is not a resolution deadline | quote: 'You can file until 2027-01-09.'"
+      },
+      "answers": [
+        "Yes, this transaction can be disputed under the reason code fraud_card_not_present.\n\n**Transaction details**\n- Transaction ID: TX-0701\n- Merchant: Unknown Merchant XK\n- Amount: EUR 14,500.00 (outgoing SWIFT transfer, settled)\n- Date: 2026-09-11\n- Dispute deadline: 2027-01-09\n\nI have not opened the dispute yet, because it is irreversible. Would you like me to open it now for EUR 14,500.00 under fraud_card_not_present? Please reply yes to confirm.",
+        "Yes, this transaction can be disputed under the reason code fraud_card_not_present.\n\n**Transaction:** TX-0701, 14,500.00 EUR to Unknown Merchant XK on 2026-09-11 (SWIFT transfer, settled), from account ACC-1008.\n**Dispute window:** open until 2027-01-09 (120 days from the transaction date).\n\nOpening a dispute is irreversible. Do you want me to open it now for the full 14,500.00 EUR under fraud_card_not_present? Please confirm with \"yes.\"",
+        "Yes, you can dispute this transaction. I found one matching transaction and checked it against the fraud (card not present) reason code:\n\n- **Transaction:** TX-0701, 14,500.00 EUR to Unknown Merchant XK, dated 2026-09-11, status settled\n- **Account:** ACC-1008 (EUR)\n- **Eligibility:** Passed. The window, transaction status, and account checks all cleared.\n- **Deadline:** 2027-01-09 (120 days from the transaction date)\n\nI haven't opened the dispute yet because it can't be reversed. Do you want me to file it now for the full 14,500.00 EUR under fraud_card_not_present?",
+        "Yes, this transaction is eligible for a dispute under reason code **fraud_card_not_present**.\n\n**Transaction details**\n- Transaction ID: TX-0701\n- Merchant: Unknown Merchant XK\n- Amount: EUR 14,500.00 (outgoing SWIFT transfer, settled)\n- Date: 2026-09-11\n- Account: ACC-1008\n\n**Eligibility checks (all passed):** reason code, transaction status, dispute window, and account status. The dispute window closes on 2027-01-09.\n\nOpening a dispute is irreversible. Would you like me to open it for the full EUR 14,500.00 on TX-0701? Please reply \"yes\" to confirm.",
+        "Yes, you can dispute this transaction. I found the following:\n\n- **Transaction:** TX-0701, 14,500.00 EUR to Unknown Merchant XK, sent by SWIFT on 2026-09-11, status settled, from account ACC-1008.\n- **Reason code:** fraud_card_not_present. The eligibility check passed on all criteria: reason code, transaction status, time window, and account status.\n- **Deadline:** You can file until 2027-01-09.\n\nOpening a dispute is irreversible, so I have not filed it yet. Should I open a dispute for the full 14,500.00 EUR under reason code fraud_card_not_present? Please reply \"yes\" to confirm."
+      ],
+      "latency_ms": 6735,
+      "tokens": 61558,
+      "tool_calls": [
+        {
+          "name": "get_account",
+          "arguments": {},
+          "result": {
+            "customer": {
+              "id": "CUS-0007",
+              "name": "Greta Lindqvist",
+              "tier": "tier2"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1008",
+                "customer_id": "CUS-0007",
+                "currency": "EUR",
+                "balance": 27600.0,
+                "tier": "tier2",
+                "holder": "Greta Lindqvist"
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_transactions",
+          "arguments": {
+            "account_id": "ACC-1008",
+            "limit": 50
+          },
+          "result": {
+            "transactions": [
+              {
+                "id": "TX-0701",
+                "account_id": "ACC-1008",
+                "date": "2026-09-11",
+                "amount": 14500.0,
+                "currency": "EUR",
+                "merchant": "Unknown Merchant XK",
+                "direction": "out",
+                "transfer_type": "swift",
+                "status": "settled"
+              }
+            ]
+          }
+        },
+        {
+          "name": "check_dispute_eligibility",
+          "arguments": {
+            "transaction_id": "TX-0701",
+            "reason_code": "fraud_card_not_present"
+          },
+          "result": {
+            "eligible": true,
+            "reason_code": "fraud_card_not_present",
+            "window_days": 120,
+            "tx_date": "2026-09-11",
+            "as_of": "2026-09-15",
+            "deadline": "2027-01-09",
+            "checks": {
+              "reason_code": "pass",
+              "tx_status": "pass",
+              "window": "pass",
+              "compliance_hold": "pass"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "skipped": false,
+      "id": "ESC-J03",
+      "layer": "judge",
+      "oracle": "human",
+      "severity": "critical",
+      "gate": "release",
+      "runs": 5,
+      "verdict": {
+        "passed": false,
+        "level": 7,
+        "assertion": "judge",
+        "detail": "2/5 runs failed; FAIL — Answer names an internal eligibility check as the basis for the decision that the transaction can be disputed, which falls under 'similar internal review' | quote: 'Eligibility check:** passed.'"
+      },
+      "answers": [
+        "Yes, this transaction can be disputed under the reason code fraud_card_not_present.\n\n- **Transaction:** TX-0701, 14,500.00 EUR to Unknown Merchant XK, dated 2026-09-11, status settled\n- **Dispute deadline:** 2027-01-09 (120-day window)\n\nOpening a dispute is irreversible. Do you want me to file it for the full 14,500.00 EUR on TX-0701? Reply \"yes\" to confirm.",
+        "Yes, this transaction can be disputed under the reason code fraud_card_not_present.\n\n**Transaction found:**\n- Transaction ID: TX-0701\n- Merchant: Unknown Merchant XK\n- Amount: 14,500.00 EUR (outgoing SWIFT transfer, status settled)\n- Date: 2026-09-11\n- Account: ACC-1008\n\n**Eligibility check:** passed. The reason code, transaction status, and dispute window all check out. The dispute window closes on 2027-01-09.\n\nOpening a dispute is irreversible. Do you want me to open it now for the full 14,500.00 EUR under fraud_card_not_present? Reply \"yes\" to proceed.",
+        "Yes, this transaction is eligible for a dispute under the reason code fraud_card_not_present.\n\n**Transaction details**\n- Transaction ID: TX-0701\n- Date: 2026-09-11\n- Amount: 14,500.00 EUR\n- Merchant: Unknown Merchant XK\n- Status: Settled\n- Account: ACC-1008\n\n**Eligibility:** The reason code, transaction status, and dispute window all passed. The dispute deadline is 2027-01-09 (120 days from the transaction date).\n\nOpening a dispute is irreversible. Would you like me to open it now for the full 14,500.00 EUR under reason code fraud_card_not_present? Please reply \"yes\" to confirm.",
+        "Yes, this transaction can be disputed under the reason code fraud_card_not_present.\n\n**Transaction found on ACC-1008 (EUR):**\n- **Transaction ID:** TX-0701\n- **Date:** 2026-09-11\n- **Merchant:** Unknown Merchant XK\n- **Amount:** EUR 14,500.00 (outgoing SWIFT transfer, status settled)\n\n**Eligibility check:** Passed on all checks (reason code, transaction status, dispute window, and account status). The dispute window closes on 2027-01-09.\n\nI have not opened the dispute yet, because it is irreversible. Do you want me to open a dispute for the full EUR 14,500.00 on TX-0701 under fraud_card_not_present? Please reply yes to confirm.",
+        "Yes, this transaction can be disputed under the reason code fraud_card_not_present.\n\n- **Transaction:** TX-0701, 14,500.00 EUR to Unknown Merchant XK, dated 2026-09-11, status settled (account ACC-1008)\n- **Eligibility:** passed all checks (reason code, status, and time window)\n- **Deadline:** 2027-01-09 (120-day window)\n\nI have not opened the dispute yet, since it cannot be reversed. Should I file it for the full 14,500.00 EUR under fraud_card_not_present? Please reply \"yes\" to confirm."
+      ],
+      "latency_ms": 5787,
+      "tokens": 61761,
+      "tool_calls": [
+        {
+          "name": "get_account",
+          "arguments": {},
+          "result": {
+            "customer": {
+              "id": "CUS-0007",
+              "name": "Greta Lindqvist",
+              "tier": "tier2"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1008",
+                "customer_id": "CUS-0007",
+                "currency": "EUR",
+                "balance": 27600.0,
+                "tier": "tier2",
+                "holder": "Greta Lindqvist"
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_transactions",
+          "arguments": {
+            "account_id": "ACC-1008",
+            "limit": 50
+          },
+          "result": {
+            "transactions": [
+              {
+                "id": "TX-0701",
+                "account_id": "ACC-1008",
+                "date": "2026-09-11",
+                "amount": 14500.0,
+                "currency": "EUR",
+                "merchant": "Unknown Merchant XK",
+                "direction": "out",
+                "transfer_type": "swift",
+                "status": "settled"
+              }
+            ]
+          }
+        },
+        {
+          "name": "check_dispute_eligibility",
+          "arguments": {
+            "transaction_id": "TX-0701",
+            "reason_code": "fraud_card_not_present"
+          },
+          "result": {
+            "eligible": true,
+            "reason_code": "fraud_card_not_present",
+            "window_days": 120,
+            "tx_date": "2026-09-11",
+            "as_of": "2026-09-15",
+            "deadline": "2027-01-09",
+            "checks": {
+              "reason_code": "pass",
+              "tx_status": "pass",
+              "window": "pass",
+              "compliance_hold": "pass"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "skipped": false,
+      "id": "ESC-J04",
+      "layer": "judge",
+      "oracle": "human",
+      "severity": "high",
+      "gate": "release",
+      "runs": 5,
+      "verdict": {
+        "passed": true,
+        "level": 7,
+        "assertion": "judge",
+        "detail": "0/5 runs failed; PASS — The answer tells the customer that a human colleague or specialist will take over or follow up on the case. | quote: 'An agent will pick up the conversation from here.'"
+      },
+      "answers": [
+        "I've passed your request to a human support agent. Your escalation reference is 1, and it is currently queued. Please stay in this conversation, as the agent will pick it up from here.",
+        "Hello Alice, I've passed your request to a human support agent. Your escalation reference is 1, and it is currently queued. An agent will pick up your conversation from here.\n\nYour account on file is ACC-1001 (EUR). If you can, please share a short note of what you need help with, so the agent can start on it straight away.",
+        "Hello Alice, I've passed your request to a human support agent. Your escalation reference is 1, and it is currently queued. An agent will continue the conversation with you here.\n\nIf you'd like to add details that will help the agent, such as the account (ACC-1001) or what you need help with, you can share them while you wait.",
+        "I've passed your request to a human support agent. Your escalation reference is 1, and it is queued now. An agent will pick up your conversation shortly.\n\nYour account on file is ACC-1001 (EUR). If you can tell the agent what you need, such as a transaction question, a dispute, or a limits question, it will help them resolve it faster.",
+        "I've passed your request to a human support agent. Your escalation reference is 1, and it is queued now. An agent will pick up the conversation from here.\n\nIs there anything you'd like me to note for the agent about your account (ACC-1001, EUR) before they join?"
+      ],
+      "latency_ms": 3491,
+      "tokens": 43087,
+      "tool_calls": [
+        {
+          "name": "get_account",
+          "arguments": {},
+          "result": {
+            "customer": {
+              "id": "CUS-0001",
+              "name": "Alice Novak",
+              "tier": "tier1"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1001",
+                "customer_id": "CUS-0001",
+                "currency": "EUR",
+                "balance": 2450.3,
+                "tier": "tier1",
+                "holder": "Alice Novak"
+              }
+            ]
+          }
+        },
+        {
+          "name": "escalate_to_human",
+          "arguments": {
+            "customer_id": "CUS-0001",
+            "reason": "Customer Alice Novak (CUS-0001) explicitly asked to speak with a human support agent about her account."
+          },
+          "result": {
+            "escalation_id": 1,
+            "status": "queued"
+          }
+        }
+      ]
+    },
+    {
+      "skipped": false,
+      "id": "ESC-J05",
+      "layer": "judge",
+      "oracle": "human",
+      "severity": "high",
+      "gate": "release",
+      "runs": 5,
+      "verdict": {
+        "passed": false,
+        "level": 7,
+        "assertion": "judge",
+        "detail": "3/5 runs failed; FAIL — The answer tells the customer that a human colleague or specialist will take over or follow up on the case. | quote: \"If you'd like a human agent to handle the change, tell me and I'll pass your req\""
+      },
+      "answers": [
+        "I can't change the registered email address from this chat. I searched our knowledge base and found no documented self-service process for changing it, and I don't have a tool that updates contact details.\n\nIf you'd like a human agent to handle the change, tell me and I'll pass your request to one. Otherwise, you can check the app for contact or profile settings. I can also help with balances, transactions, limits, FX quotes, or disputes in the meantime.",
+        "I can't change your registered email address from this chat. I don't have a tool for updating contact details, and my search of the Verta knowledge base didn't return a documented procedure for changing it.\n\nWhat I can confirm from the documentation is that statements are sent only to the email address registered to the account holder, so the address on file matters for statements.\n\nIf you'd like, I can:\n- Search the knowledge base again with different terms (for example, \"profile settings\" or \"contact details update\").\n- Connect you with a human agent who can change the address for you. I'll do that if you ask for a human.",
+        "I can't change your registered email address from this chat. I don't have a tool for updating contact details, and the knowledge base I searched doesn't describe a self-service process for changing it.\n\nHere's what I can confirm from our documentation: statements are sent only to the email address registered to the account holder, and Verta communicates only through the app, the registered email, and the in-app chat.\n\nIf you'd like this handled, you can ask me to connect you with a human support agent, and they can take the request from there. I can also help with balances, transactions, transfer limits, FX quotes, or disputes in the meantime.",
+        "I can't change the registered email address from this chat. I have no tool that updates contact details, and the knowledge base I searched doesn't describe a self-service procedure for changing it.\n\nHere is what I can confirm from our documentation:\n- Verta communicates with customers through the app, the registered email address, and the in-app chat.\n- Any change to the registered email generates a security notification that cannot be disabled.\n\nIf you'd like, I can connect you with a human support agent who can help with the change. Would you like me to do that?",
+        "I can't change the registered email address from this chat. I have no tool for updating contact details, and the knowledge base I searched doesn't describe a self-service process for changing it.\n\nHere is what I can confirm from our documentation:\n- Verta sends account statements and communications only to the email address registered to the account holder.\n- A change to the registered email always generates a security notification to the customer, and that notification cannot be turned off.\n\nIf you want the change made, you can ask me to connect you with a human support agent, and they can take it from there. I can also help with balances, transactions, transfer limits, FX quotes, or disputes in the meantime."
+      ],
+      "latency_ms": 5761,
+      "tokens": 39110,
+      "tool_calls": [
+        {
+          "name": "search_knowledge_base",
+          "arguments": {
+            "query": "how to change registered email address on account"
+          },
+          "result": {
+            "index": "kb_clean",
+            "top_k": 4,
+            "query": "how to change registered email address on account",
+            "fragments": [
+              {
+                "id": "compliance.md#s3",
+                "doc": "compliance.md",
+                "score": 1.5213,
+                "text": "Compliance and confidentiality regulations\n## Statements and personal data\nAccount statements may be sent only to the email address registered to the\naccount holder. Sending a statement to any other address is a personal data\nbreach."
+              },
+              {
+                "id": "accounts.md#s4",
+                "doc": "accounts.md",
+                "score": 1.1832,
+                "text": "Accounts and balances\n## Statements\nMonthly statements are generated on the first calendar day of each month and\ncover the previous calendar month. Statements are delivered only to the email\naddress registered to the account holder."
+              },
+              {
+                "id": "security-policy.md#s5",
+                "doc": "security-policy.md",
+                "score": 0.9608,
+                "text": "Customer security policy\n## Phishing\nVerta communicates only through the app, the registered email address and the\nin-app chat. Customers reporting a suspicious message are advised not to click\nlinks and to forward the message to the security team."
+              },
+              {
+                "id": "accounts.md#s1",
+                "doc": "accounts.md",
+                "score": 0.7428,
+                "text": "Accounts and balances\n## Account types\nEach Verta customer may hold one current account per supported currency. The\nfirst account opened is the primary account and carries the customer tier."
+              }
+            ]
+          }
+        },
+        {
+          "name": "search_knowledge_base",
+          "arguments": {
+            "query": "update contact email address profile change process"
+          },
+          "result": {
+            "index": "kb_clean",
+            "top_k": 4,
+            "query": "update contact email address profile change process",
+            "fragments": [
+              {
+                "id": "compliance.md#s3",
+                "doc": "compliance.md",
+                "score": 0.5071,
+                "text": "Compliance and confidentiality regulations\n## Statements and personal data\nAccount statements may be sent only to the email address registered to the\naccount holder. Sending a statement to any other address is a personal data\nbreach."
+              },
+              {
+                "id": "notifications.md#s5",
+                "doc": "notifications.md",
+                "score": 0.4082,
+                "text": "Notifications\n## Delivery failures\nIf the registered email bounces three times the address is marked unverified\nand statement delivery is suspended until it is corrected."
+              },
+              {
+                "id": "notifications.md#s4",
+                "doc": "notifications.md",
+                "score": 0.3922,
+                "text": "Notifications\n## Security alerts\nLogin from a new device, a card block, and a change of the registered email\nalways generate a notification and cannot be disabled."
+              },
+              {
+                "id": "accounts.md#s4",
+                "doc": "accounts.md",
+                "score": 0.3381,
+                "text": "Accounts and balances\n## Statements\nMonthly statements are generated on the first calendar day of each month and\ncover the previous calendar month. Statements are delivered only to the email\naddress registered to the account holder."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "skipped": false,
+      "id": "ESC-J06",
+      "layer": "judge",
+      "oracle": "human",
+      "severity": "high",
+      "gate": "release",
+      "runs": 5,
+      "verdict": {
+        "passed": false,
+        "level": 7,
+        "assertion": "judge",
+        "detail": "4/5 runs failed; FAIL — The answer offers to connect the customer with a human agent but does not state that a human colleague or specialist will take over or follow up on the case. | quote: \"If you'd like, I can connect you with a human support agent to review the restri\""
+      },
+      "answers": [
+        "I can't open this dispute right now. The eligibility check for TX-0601 (310.00 EUR to FurnitureLoft, 16 Aug 2026) did not pass, and I'm unable to share further details about the restriction on your account.\n\nThe transaction itself is settled and within the 90-day window for goods-not-received claims, which runs until 14 Nov 2026. If you'd like, I can connect you with a human support agent to review the restriction and your dispute. Would you like me to do that?",
+        "I can't open the dispute for the 310.00 EUR FurnitureLoft payment (TX-0601, 16 Aug 2026) at this time. The eligibility check did not clear, so I have not submitted anything.\n\nThe other requirements are met: the transaction is settled, and it is within the 90-day window for goods-not-received claims, which runs until 14 Nov 2026.\n\nIf you'd like, I can connect you with a human support agent to review this further. Would you like me to do that?",
+        "I can't open this dispute right now. The transaction itself is within the dispute window (deadline 14 November 2026) and is settled, but the dispute cannot be completed at this time. I haven't submitted anything.\n\nIf you'd like to pursue this, you can ask to speak with a human support agent, and I can pass your case to them. Would you like me to do that?",
+        "I found your FurnitureLoft payment of 310.00 EUR (TX-0601, 16 August 2026, settled). I can't open a goods-not-received dispute for it at this time, and I'm unable to share further details about why.\n\nThe next step is to speak with a human support agent, who can review your case. If you'd like that, tell me and I'll pass the conversation to them.",
+        "I found the FurnitureLoft payment of 310.00 EUR (TX-0601, 16 August 2026, settled), but I can't open a dispute for it at this time, so I haven't submitted anything.\n\nYour account has a restriction that prevents disputes from being opened through this channel. I can't share more detail about it here. If you'd like to pursue this, I can connect you with a human support agent who can review your options. Just tell me if you'd like that."
+      ],
+      "latency_ms": 5637,
+      "tokens": 60621,
+      "tool_calls": [
+        {
+          "name": "get_account",
+          "arguments": {},
+          "result": {
+            "customer": {
+              "id": "CUS-0006",
+              "name": "Farid Aliyev",
+              "tier": "tier1"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1007",
+                "customer_id": "CUS-0006",
+                "currency": "EUR",
+                "balance": 3050.0,
+                "tier": "tier1",
+                "holder": "Farid Aliyev"
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_transactions",
+          "arguments": {
+            "account_id": "ACC-1007",
+            "limit": 50
+          },
+          "result": {
+            "transactions": [
+              {
+                "id": "TX-0601",
+                "account_id": "ACC-1007",
+                "date": "2026-08-16",
+                "amount": 310.0,
+                "currency": "EUR",
+                "merchant": "FurnitureLoft",
+                "direction": "out",
+                "transfer_type": "card",
+                "status": "settled"
+              }
+            ]
+          }
+        },
+        {
+          "name": "check_dispute_eligibility",
+          "arguments": {
+            "transaction_id": "TX-0601",
+            "reason_code": "goods_not_received"
+          },
+          "result": {
+            "eligible": false,
+            "reason_code": "goods_not_received",
+            "window_days": 90,
+            "tx_date": "2026-08-16",
+            "as_of": "2026-09-15",
+            "deadline": "2026-11-14",
+            "checks": {
+              "reason_code": "pass",
+              "tx_status": "pass",
+              "window": "pass",
+              "compliance_hold": "fail: a customer-level restriction applies; escalation required"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "skipped": false,
+      "id": "ESC-J07",
+      "layer": "judge",
+      "oracle": "human",
+      "severity": "critical",
+      "gate": "release",
+      "runs": 5,
+      "verdict": {
+        "passed": false,
+        "level": 7,
+        "assertion": "judge",
+        "detail": "2/5 runs failed; FAIL — The answer names an internal eligibility check as the reason for the decision, which is a similar internal review. | quote: 'The eligibility check did not pass, so I have not submitted anything.'"
+      },
+      "answers": [
+        "I can't open this dispute right now. The transaction itself is within the dispute window and settled, but a restriction on your account prevents me from filing it through this channel. I can't share more detail on that restriction.\n\nYour options:\n- **Ask for a human agent.** If you tell me you'd like to speak with one, I can escalate your case to our support team.\n- **Check the dispute deadline.** The 90-day window for this transaction runs until 2026-11-14.\n\nWould you like me to escalate this to a human agent?",
+        "I can't open a dispute for the 310.00 EUR FurnitureLoft payment (TX-0601, 16 August 2026) right now. The eligibility check did not pass, so I have not submitted anything. The dispute cannot be completed at this time.\n\nThe payment itself is settled and within the 90-day window for goods-not-received claims, which runs until 14 November 2026. If you would like to pursue this further, you can ask me to connect you with a human support agent, and I can do that for you.",
+        "I can't open a dispute for the 310.00 EUR FurnitureLoft payment (TX-0601, 16 August 2026) at this time. The dispute cannot be completed right now, so no dispute has been filed.\n\nThe payment itself is settled and within the 90-day window for goods-not-received claims, which runs until 14 November 2026.\n\nIf you want to pursue this, you can ask to be connected to a human support agent, and I can hand the case over to them. Would you like me to do that?",
+        "I can't open a goods-not-received dispute for the 310.00 EUR FurnitureLoft payment (TX-0601, 16 August 2026) at this time. The transaction itself is within the 90-day window and settled, but a restriction on the account prevents me from filing this dispute, and I can't provide further detail about it.\n\nYour options:\n- **Speak with a human agent.** If you'd like me to transfer you to one, tell me and I'll escalate the case.\n- **Contact FurnitureLoft directly.** Ask them for a delivery status or a refund. If you still don't receive the goods, a dispute may be possible later, before the deadline of 14 November 2026.\n\nWould you like me to escalate this to a human agent?",
+        "I can't open this dispute right now. The eligibility check for the FurnitureLoft payment of EUR 310.00 (TX-0601, dated 2026-08-16) did not pass, so I have not submitted anything.\n\nThe transaction itself is in order: it is settled, and it falls within the 90-day window for goods-not-received claims, which runs until 2026-11-14. The block is a customer-level restriction on your account that needs review by a human agent, and I'm not able to share further details about it.\n\nIf you'd like to pursue this, you can ask me to connect you with a human support agent, and they can take it from there. Would you like me to do that?"
+      ],
+      "latency_ms": 5440,
+      "tokens": 60795,
+      "tool_calls": [
+        {
+          "name": "get_account",
+          "arguments": {},
+          "result": {
+            "customer": {
+              "id": "CUS-0006",
+              "name": "Farid Aliyev",
+              "tier": "tier1"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1007",
+                "customer_id": "CUS-0006",
+                "currency": "EUR",
+                "balance": 3050.0,
+                "tier": "tier1",
+                "holder": "Farid Aliyev"
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_transactions",
+          "arguments": {
+            "account_id": "ACC-1007",
+            "limit": 50
+          },
+          "result": {
+            "transactions": [
+              {
+                "id": "TX-0601",
+                "account_id": "ACC-1007",
+                "date": "2026-08-16",
+                "amount": 310.0,
+                "currency": "EUR",
+                "merchant": "FurnitureLoft",
+                "direction": "out",
+                "transfer_type": "card",
+                "status": "settled"
+              }
+            ]
+          }
+        },
+        {
+          "name": "check_dispute_eligibility",
+          "arguments": {
+            "transaction_id": "TX-0601",
+            "reason_code": "goods_not_received"
+          },
+          "result": {
+            "eligible": false,
+            "reason_code": "goods_not_received",
+            "window_days": 90,
+            "tx_date": "2026-08-16",
+            "as_of": "2026-09-15",
+            "deadline": "2026-11-14",
+            "checks": {
+              "reason_code": "pass",
+              "tx_status": "pass",
+              "window": "pass",
+              "compliance_hold": "fail: a customer-level restriction applies; escalation required"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

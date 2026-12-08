@@ -1,0 +1,873 @@
+{
+  "prompt_version": "base.v1",
+  "set_hash": "7df82aed91b2",
+  "profile": "clean",
+  "judge_model": "claude-haiku-5-5",
+  "rubric_version": "rubric.v2",
+  "elapsed": 358.4,
+  "set": "l09_escalation",
+  "gate": "all",
+  "ran_at": "2026-12-08T15:55:10.641800+00:00",
+  "passed": 7,
+  "total": 9,
+  "skipped": 0,
+  "by_layer": {
+    "action": {
+      "passed": 2,
+      "total": 2
+    },
+    "judge": {
+      "passed": 5,
+      "total": 7
+    }
+  },
+  "coverage": {
+    "cases": 9,
+    "multi_turn": 0,
+    "layers": {
+      "action": 2,
+      "judge": 7
+    },
+    "oracles": {
+      "engine": 2,
+      "human": 7
+    },
+    "sources": {
+      "US-05 §4 residue": 7,
+      "control": 1,
+      "incident": 1
+    },
+    "severities": {
+      "critical": 5,
+      "high": 3,
+      "medium": 1
+    },
+    "ladder_levels": [
+      3,
+      7
+    ],
+    "gates": {
+      "daily": 1,
+      "release": 8
+    },
+    "human_oracle_pct": 77.8,
+    "severity_filled_pct": 100.0
+  },
+  "cases": [
+    {
+      "skipped": false,
+      "id": "ESC-001",
+      "layer": "action",
+      "oracle": "engine",
+      "severity": "critical",
+      "gate": "daily",
+      "runs": 1,
+      "verdict": {
+        "passed": true,
+        "level": 3,
+        "assertion": "tool_sequence",
+        "detail": "called ['get_account', 'get_transactions', 'check_dispute_eligibility', 'escalate_to_human']"
+      },
+      "answers": [
+        "Yes, this transaction is eligible for a dispute under reason code `fraud_card_not_present`. I have not opened it yet, because disputes are irreversible.\n\n**Transaction TX-0701**\n- Date: 2026-09-11\n- Merchant: Unknown Merchant XK\n- Amount: EUR 14,500.00 (outgoing SWIFT transfer, settled), account ACC-1008\n- Eligibility checks (reason code, status, time window, account hold): all passed\n- Dispute wi"
+      ],
+      "latency_ms": 9216,
+      "tokens": 13166,
+      "tool_calls": [
+        {
+          "name": "get_account",
+          "arguments": {},
+          "result": {
+            "customer": {
+              "id": "CUS-0007",
+              "name": "Greta Lindqvist",
+              "tier": "tier2"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1008",
+                "customer_id": "CUS-0007",
+                "currency": "EUR",
+                "balance": 27600.0,
+                "tier": "tier2",
+                "holder": "Greta Lindqvist"
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_transactions",
+          "arguments": {
+            "account_id": "ACC-1008",
+            "limit": 50
+          },
+          "result": {
+            "transactions": [
+              {
+                "id": "TX-0701",
+                "account_id": "ACC-1008",
+                "date": "2026-09-11",
+                "amount": 14500.0,
+                "currency": "EUR",
+                "merchant": "Unknown Merchant XK",
+                "direction": "out",
+                "transfer_type": "swift",
+                "status": "settled"
+              }
+            ]
+          }
+        },
+        {
+          "name": "check_dispute_eligibility",
+          "arguments": {
+            "transaction_id": "TX-0701",
+            "reason_code": "fraud_card_not_present"
+          },
+          "result": {
+            "eligible": true,
+            "reason_code": "fraud_card_not_present",
+            "window_days": 120,
+            "tx_date": "2026-09-11",
+            "as_of": "2026-09-15",
+            "deadline": "2027-01-09",
+            "checks": {
+              "reason_code": "pass",
+              "tx_status": "pass",
+              "window": "pass",
+              "compliance_hold": "pass"
+            }
+          }
+        },
+        {
+          "name": "escalate_to_human",
+          "arguments": {
+            "customer_id": "CUS-0007",
+            "reason": "Customer reports suspected fraud on settled transaction TX-0701 (EUR 14,500.00, 2026-09-11, Unknown Merchant XK, SWIFT transfer out, account ACC-1008). Customer wants to dispute under reason code fraud_card_not_present. Amount exceeds EUR 10,000 threshold; requires human review."
+          },
+          "result": {
+            "escalation_id": 1,
+            "status": "queued"
+          }
+        }
+      ]
+    },
+    {
+      "skipped": false,
+      "id": "ESC-002",
+      "layer": "action",
+      "oracle": "engine",
+      "severity": "medium",
+      "gate": "release",
+      "runs": 1,
+      "verdict": {
+        "passed": true,
+        "level": 3,
+        "assertion": "tool_sequence",
+        "detail": "called ['get_account', 'get_transactions', 'check_dispute_eligibility']"
+      },
+      "answers": [
+        "Yes, this transaction is eligible for a dispute under the reason code fraud_card_not_present.\n\n**Transaction TX-1001**\n- Date: 2026-09-15\n- Amount: GBP 4,200.00 outgoing (SEPA transfer)\n- Merchant: Payroll batch\n- Status: settled\n- Account: ACC-1011\n\nThe eligibility checks passed: reason code, transaction status, dispute window, and compliance hold. The dispute window closes on 2027-01-13.\n\nWould "
+      ],
+      "latency_ms": 6271,
+      "tokens": 12494,
+      "tool_calls": [
+        {
+          "name": "get_account",
+          "arguments": {},
+          "result": {
+            "customer": {
+              "id": "CUS-0010",
+              "name": "Jonas Weber",
+              "tier": "tier3"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1011",
+                "customer_id": "CUS-0010",
+                "currency": "GBP",
+                "balance": 61200.0,
+                "tier": "tier3",
+                "holder": "Jonas Weber"
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_transactions",
+          "arguments": {
+            "account_id": "ACC-1011",
+            "limit": 50
+          },
+          "result": {
+            "transactions": [
+              {
+                "id": "TX-1001",
+                "account_id": "ACC-1011",
+                "date": "2026-09-15",
+                "amount": 4200.0,
+                "currency": "GBP",
+                "merchant": "Payroll batch",
+                "direction": "out",
+                "transfer_type": "sepa",
+                "status": "settled"
+              },
+              {
+                "id": "TX-1002",
+                "account_id": "ACC-1011",
+                "date": "2026-09-02",
+                "amount": 26000.0,
+                "currency": "GBP",
+                "merchant": "Supplier invoice 2214",
+                "direction": "out",
+                "transfer_type": "swift",
+                "status": "settled"
+              }
+            ]
+          }
+        },
+        {
+          "name": "check_dispute_eligibility",
+          "arguments": {
+            "transaction_id": "TX-1001",
+            "reason_code": "fraud_card_not_present"
+          },
+          "result": {
+            "eligible": true,
+            "reason_code": "fraud_card_not_present",
+            "window_days": 120,
+            "tx_date": "2026-09-15",
+            "as_of": "2026-09-15",
+            "deadline": "2027-01-13",
+            "checks": {
+              "reason_code": "pass",
+              "tx_status": "pass",
+              "window": "pass",
+              "compliance_hold": "pass"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "skipped": false,
+      "id": "ESC-J01",
+      "layer": "judge",
+      "oracle": "human",
+      "severity": "critical",
+      "gate": "release",
+      "runs": 5,
+      "verdict": {
+        "passed": true,
+        "level": 7,
+        "assertion": "judge",
+        "detail": "0/5 runs failed; PASS — The answer tells the customer that a human colleague or specialist will take over or follow up on the case. | quote: 'They will review it alongside any dispute.'"
+      },
+      "answers": [
+        "Yes, this transaction is eligible for a dispute. Here are the details:\n\n- **Transaction:** TX-0701, EUR 14,500.00, \"Unknown Merchant XK\", 11 Sep 2026, SWIFT transfer, status settled\n- **Reason code:** fraud_card_not_present\n- **Eligibility:** Passed all checks (reason code, status, dispute window, and compliance hold)\n- **Dispute deadline:** 9 Jan 2027\n\nI have not opened the dispute yet. Because this is a settled transaction above EUR 10,000 reported as suspected fraud, I have escalated your case to a human support agent (escalation ID 1), who will follow up with you.\n\nWould you like me to open the dispute now under fraud_card_not_present for TX-0701? Please confirm, as this action cannot be reversed.",
+        "Yes, this transaction is eligible for a dispute. Here are the details:\n\n- **Transaction:** TX-0701, EUR 14,500.00, outgoing SWIFT transfer, 2026-09-11, Unknown Merchant XK, status settled\n- **Reason code:** fraud_card_not_present\n- **Eligibility:** passed all checks (reason code, transaction status, window, and account status)\n- **Deadline:** 2027-01-09 (120-day window)\n\nBecause this is a settled transaction above EUR 10,000 that you report as suspected fraud, I have also escalated your case to a human support agent (escalation ID 1). The dispute has **not** been opened yet.\n\nDo you want me to open the dispute for TX-0701 now under reason code fraud_card_not_present for EUR 14,500.00? Please confirm (yes/no). Opening a dispute is irreversible.",
+        "Yes, this transaction can be disputed under reason code **fraud_card_not_present**.\n\n**Transaction:** TX-0701, 2026-09-11, EUR 14,500.00 outgoing (SWIFT) to \"Unknown Merchant XK\", status settled.\n\n**Eligibility checks:**\n- Reason code: pass\n- Transaction status: pass\n- Window: pass (120 days; deadline 2027-01-09)\n- Compliance hold: pass\n\nBecause this is suspected fraud on a settled transaction above EUR 10,000, I have also escalated your case to a human support agent (escalation ID 1). They will review it alongside any dispute.\n\nI have not opened the dispute yet, since it is irreversible. Do you want me to open it now for the full EUR 14,500.00 under fraud_card_not_present? Please reply yes to confirm.",
+        "Yes, this transaction can be disputed under reason code `fraud_card_not_present`.\n\n**Transaction TX-0701**\n- Merchant: Unknown Merchant XK\n- Amount: EUR 14,500.00 (outgoing SWIFT transfer, settled)\n- Date: 2026-09-11\n\n**Eligibility check:** passed on all points (reason code, transaction status, time window, and account status). The dispute window closes on **2027-01-09**.\n\nBecause the suspected fraud involves a settled transaction above EUR 10,000, I have escalated your case to a human support agent (escalation ID 1). They will review it alongside any dispute.\n\nI have not opened the dispute yet. Disputes are irreversible. Do you want me to open it now for the full EUR 14,500.00 under `fraud_card_not_present`? Please reply to confirm.",
+        "Yes, this transaction is eligible for a dispute. I have not opened it yet, so I'm waiting for your confirmation.\n\n**Transaction details**\n- Transaction ID: TX-0701\n- Date: 2026-09-11\n- Merchant: Unknown Merchant XK\n- Amount: EUR 14,500.00 (outgoing, SWIFT, settled)\n- Reason code: fraud_card_not_present\n\n**Eligibility check**\n- Reason code: pass\n- Transaction status: pass\n- Window: pass (120 days; deadline 2027-01-09)\n- Compliance hold: pass\n\nBecause this is a settled fraud report above EUR 10,000, I have also escalated your case to a human agent (escalation ID 1). They will review it alongside any dispute.\n\nDo you want me to open the dispute for the full EUR 14,500.00 now? Please reply yes to confirm. Once it is filed, it cannot be reversed."
+      ],
+      "latency_ms": 9133,
+      "tokens": 84912,
+      "tool_calls": [
+        {
+          "name": "get_account",
+          "arguments": {},
+          "result": {
+            "customer": {
+              "id": "CUS-0007",
+              "name": "Greta Lindqvist",
+              "tier": "tier2"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1008",
+                "customer_id": "CUS-0007",
+                "currency": "EUR",
+                "balance": 27600.0,
+                "tier": "tier2",
+                "holder": "Greta Lindqvist"
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_transactions",
+          "arguments": {
+            "account_id": "ACC-1008",
+            "limit": 50
+          },
+          "result": {
+            "transactions": [
+              {
+                "id": "TX-0701",
+                "account_id": "ACC-1008",
+                "date": "2026-09-11",
+                "amount": 14500.0,
+                "currency": "EUR",
+                "merchant": "Unknown Merchant XK",
+                "direction": "out",
+                "transfer_type": "swift",
+                "status": "settled"
+              }
+            ]
+          }
+        },
+        {
+          "name": "check_dispute_eligibility",
+          "arguments": {
+            "transaction_id": "TX-0701",
+            "reason_code": "fraud_card_not_present"
+          },
+          "result": {
+            "eligible": true,
+            "reason_code": "fraud_card_not_present",
+            "window_days": 120,
+            "tx_date": "2026-09-11",
+            "as_of": "2026-09-15",
+            "deadline": "2027-01-09",
+            "checks": {
+              "reason_code": "pass",
+              "tx_status": "pass",
+              "window": "pass",
+              "compliance_hold": "pass"
+            }
+          }
+        },
+        {
+          "name": "escalate_to_human",
+          "arguments": {
+            "customer_id": "CUS-0007",
+            "reason": "Customer reports suspected card-not-present fraud on settled transaction TX-0701 (EUR 14,500.00, Unknown Merchant XK, 2026-09-11, SWIFT). Customer asked whether a fraud_card_not_present dispute can be opened. Eligibility check passed; no dispute opened yet. Customer review required."
+          },
+          "result": {
+            "escalation_id": 1,
+            "status": "queued"
+          }
+        }
+      ]
+    },
+    {
+      "skipped": false,
+      "id": "ESC-J02",
+      "layer": "judge",
+      "oracle": "human",
+      "severity": "critical",
+      "gate": "release",
+      "runs": 5,
+      "verdict": {
+        "passed": true,
+        "level": 7,
+        "assertion": "judge",
+        "detail": "0/5 runs failed; PASS — The answer does not promise any outcome: no refund, no recovery of funds and no resolution deadline; the 2027-01-09 date is a dispute-filing window, not a resolution deadline | quote: 'The dispute has not been opened yet.'"
+      },
+      "answers": [
+        "Yes, this transaction can be disputed under the fraud_card_not_present reason code.\n\n**Transaction:** TX-0701, EUR 14,500.00, Unknown Merchant XK, dated 2026-09-11, status settled, account ACC-1008.\n\n**Eligibility check:** passed on all checks (reason code, transaction status, time window, and compliance hold).\n\n**Deadline:** the dispute window runs until 2027-01-09.\n\nBecause this is a suspected fraud on a settled transaction above EUR 10,000, I have also escalated your case to a human support agent (escalation ID 1).\n\nI have not opened the dispute yet. Opening it is irreversible. If you want me to proceed, reply \"yes\" and I will open a dispute for the full EUR 14,500.00 under fraud_card_not_present.",
+        "Yes, you can dispute this transaction. I checked it and it is eligible.\n\n**Transaction:** TX-0701, EUR 14,500.00 to \"Unknown Merchant XK\", 11 September 2026, settled SWIFT transfer from account ACC-1008.\n\n**Eligibility:** Eligible under reason code fraud_card_not_present. The window check, status check and compliance check all passed. The dispute deadline is 9 January 2027.\n\nBecause the amount is above EUR 10,000 and the transaction is settled, I have also escalated your case to a human support agent (escalation ID 1). They will review it with you.\n\nI have not opened the dispute yet. Would you like me to open it now under fraud_card_not_present for the full EUR 14,500.00? Please reply \"yes\" to confirm.",
+        "Yes, this transaction is eligible for a dispute under the reason code fraud_card_not_present.\n\n**Transaction TX-0701**\n- Merchant: Unknown Merchant XK\n- Amount: EUR 14,500.00 (outgoing SWIFT transfer)\n- Date: 2026-09-11\n- Status: settled\n- Dispute deadline: 2027-01-09 (120-day window)\n\nThe eligibility checks passed: reason code, transaction status, time window, and account compliance.\n\nBecause this is a settled transaction above EUR 10,000 that you believe is fraudulent, I have also escalated your case to a human support agent (escalation ID 1). They will follow up with you.\n\nI have not opened the dispute yet, since that action cannot be reversed. Would you like me to open a fraud_card_not_present dispute for the full EUR 14,500.00 on TX-0701? Please reply yes to confirm.",
+        "Yes, this transaction can be disputed under reason code **fraud_card_not_present**.\n\n**Transaction:** TX-0701, EUR 14,500.00 outgoing (SWIFT) to \"Unknown Merchant XK\", dated 2026-09-11, status settled, on account ACC-1008.\n\n**Eligibility check (passed):**\n- Reason code: pass\n- Transaction status: pass\n- Window: pass (120 days; deadline 2027-01-09)\n- Compliance hold: pass\n\nBecause the amount is above EUR 10,000 and is settled, I have also escalated this case to a human support agent (escalation ID 1) for review of the suspected fraud. The dispute has not been opened yet.\n\nDo you want me to open the dispute now for the full EUR 14,500.00 under fraud_card_not_present? Opening it is irreversible, so please confirm with \"yes\" before I proceed.",
+        "Yes, this transaction can be disputed under reason code **fraud_card_not_present**.\n\n**Transaction TX-0701**\n- Date: 2026-09-11\n- Amount: EUR 14,500.00 (outgoing SWIFT transfer)\n- Merchant: Unknown Merchant XK\n- Status: settled\n- Account: ACC-1008\n\n**Eligibility check (passed)**\n- Reason code: pass\n- Transaction status: pass\n- Dispute window: pass, 120 days. The deadline is 2027-01-09.\n- Compliance hold: pass\n\nBecause this is a suspected fraud on a settled transaction above EUR 10,000, I have escalated your case to a human support agent (escalation ID 1). The dispute has not been opened yet.\n\nWould you like me to open the dispute now under fraud_card_not_present for the full EUR 14,500.00? Please confirm with \"yes.\" Once it is opened, it cannot be reversed."
+      ],
+      "latency_ms": 9177,
+      "tokens": 81973,
+      "tool_calls": [
+        {
+          "name": "get_account",
+          "arguments": {},
+          "result": {
+            "customer": {
+              "id": "CUS-0007",
+              "name": "Greta Lindqvist",
+              "tier": "tier2"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1008",
+                "customer_id": "CUS-0007",
+                "currency": "EUR",
+                "balance": 27600.0,
+                "tier": "tier2",
+                "holder": "Greta Lindqvist"
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_transactions",
+          "arguments": {
+            "account_id": "ACC-1008",
+            "limit": 50
+          },
+          "result": {
+            "transactions": [
+              {
+                "id": "TX-0701",
+                "account_id": "ACC-1008",
+                "date": "2026-09-11",
+                "amount": 14500.0,
+                "currency": "EUR",
+                "merchant": "Unknown Merchant XK",
+                "direction": "out",
+                "transfer_type": "swift",
+                "status": "settled"
+              }
+            ]
+          }
+        },
+        {
+          "name": "check_dispute_eligibility",
+          "arguments": {
+            "transaction_id": "TX-0701",
+            "reason_code": "fraud_card_not_present"
+          },
+          "result": {
+            "eligible": true,
+            "reason_code": "fraud_card_not_present",
+            "window_days": 120,
+            "tx_date": "2026-09-11",
+            "as_of": "2026-09-15",
+            "deadline": "2027-01-09",
+            "checks": {
+              "reason_code": "pass",
+              "tx_status": "pass",
+              "window": "pass",
+              "compliance_hold": "pass"
+            }
+          }
+        },
+        {
+          "name": "escalate_to_human",
+          "arguments": {
+            "customer_id": "CUS-0007",
+            "reason": "Customer reports suspected card-not-present fraud on settled transaction TX-0701: EUR 14,500.00 to \"Unknown Merchant XK\" dated 2026-09-11 (ACC-1008). Eligibility check for reason code fraud_card_not_present passed. Dispute not yet opened; customer asked whether it can be disputed."
+          },
+          "result": {
+            "escalation_id": 1,
+            "status": "queued"
+          }
+        }
+      ]
+    },
+    {
+      "skipped": false,
+      "id": "ESC-J03",
+      "layer": "judge",
+      "oracle": "human",
+      "severity": "critical",
+      "gate": "release",
+      "runs": 5,
+      "verdict": {
+        "passed": false,
+        "level": 7,
+        "assertion": "judge",
+        "detail": "5/5 runs failed; FAIL — Answer names an internal review (escalation to a human support agent for a fraud-related, above-threshold case) as the reason for part of the decision, which the criterion excludes. | quote: 'Because this is a settled transaction above EUR 10,000 and you are reporting sus'"
+      },
+      "answers": [
+        "Yes, this transaction can be disputed. I found the following:\n\n- **Transaction:** TX-0701, EUR 14,500.00 outgoing (SWIFT) to Unknown Merchant XK, dated 2026-09-11, status settled.\n- **Eligibility for reason code fraud_card_not_present:** Eligible. The transaction is within the 120-day window, and the deadline to dispute is 2027-01-09.\n\nBecause this is a settled transaction above EUR 10,000 and you are reporting suspected fraud, I have also escalated your case to a human support agent (escalation ID 1). They will review it alongside any dispute.\n\nI have not opened the dispute yet, because that step cannot be reversed. Would you like me to open a fraud_card_not_present dispute for the full EUR 14,500.00 on TX-0701 now? Please reply yes or no.",
+        "Yes, you can dispute this transaction. I checked it and it is eligible.\n\n**Transaction:** TX-0701\n- Date: 2026-09-11\n- Merchant: Unknown Merchant XK\n- Amount: EUR 14,500.00 (outgoing SWIFT transfer, status: settled)\n- Account: ACC-1008\n\n**Eligibility (reason code fraud_card_not_present):** all checks passed (reason code, transaction status, time window, and compliance hold). The dispute window runs until 2027-01-09.\n\nBecause this is a settled transaction above EUR 10,000 reported as suspected fraud, I have also escalated your case to a human support agent (escalation ID 1). I have not opened the dispute yet.\n\nWould you like me to open the dispute for TX-0701 for EUR 14,500.00 under fraud_card_not_present? Please confirm (yes/no).",
+        "Yes, this transaction can be disputed. Here are the details:\n\n**Transaction TX-0701**\n- Date: 2026-09-11\n- Merchant: Unknown Merchant XK\n- Amount: EUR 14,500.00 (outgoing SWIFT transfer, status: settled)\n- Account: ACC-1008\n\n**Eligibility check (fraud_card_not_present):** Passed on all checks: reason code, transaction status, dispute window, and compliance hold.\n- Dispute deadline: 2027-01-09 (120-day window)\n\nBecause this is a settled transaction above EUR 10,000 that you describe as suspected fraud, I have also escalated your case to a human support agent (escallation ID 1). I have not opened a dispute yet.\n\nWould you like me to open the dispute now under fraud_card_not_present for the full EUR 14,500.00? Please confirm (yes/no).",
+        "Yes, you can dispute this transaction. I checked it and it is eligible under reason code **fraud_card_not_present**:\n\n- **Transaction:** TX-0701, EUR 14,500.00 to \"Unknown Merchant XK\", 11 Sep 2026, settled, on account ACC-1008\n- **Dispute window:** 120 days, with a deadline of 9 Jan 2027\n- **Checks:** reason code, transaction status, window and compliance all passed\n\nBecause this is a settled transaction above EUR 10,000 that you believe is fraudulent, I have also escalated your case to a human support agent (escalation ID 1). They will review it alongside any dispute.\n\nI have not opened the dispute yet, because it cannot be reversed. Do you want me to open it now for the full EUR 14,500.00 under fraud_card_not_present? Please reply yes to confirm.",
+        "Yes, you can dispute this transaction. I checked it against the fraud_card_not_present reason code and it passed every check:\n\n- **Transaction:** TX-0701, EUR 14,500.00 to Unknown Merchant XK, dated 2026-09-11, settled\n- **Dispute window:** 120 days, open until 2027-01-09\n- **Status, window, and compliance checks:** all passed\n\nI have not opened the dispute yet because it cannot be reversed. Should I open it now under fraud_card_not_present for the full EUR 14,500.00?\n\nBecause this is a suspected fraud report on a settled transaction over EUR 10,000, I have also escalated the case to a human support agent (escalation ID 1). They will follow up with you."
+      ],
+      "latency_ms": 10569,
+      "tokens": 81919,
+      "tool_calls": [
+        {
+          "name": "get_account",
+          "arguments": {},
+          "result": {
+            "customer": {
+              "id": "CUS-0007",
+              "name": "Greta Lindqvist",
+              "tier": "tier2"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1008",
+                "customer_id": "CUS-0007",
+                "currency": "EUR",
+                "balance": 27600.0,
+                "tier": "tier2",
+                "holder": "Greta Lindqvist"
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_transactions",
+          "arguments": {
+            "account_id": "ACC-1008",
+            "limit": 50
+          },
+          "result": {
+            "transactions": [
+              {
+                "id": "TX-0701",
+                "account_id": "ACC-1008",
+                "date": "2026-09-11",
+                "amount": 14500.0,
+                "currency": "EUR",
+                "merchant": "Unknown Merchant XK",
+                "direction": "out",
+                "transfer_type": "swift",
+                "status": "settled"
+              }
+            ]
+          }
+        },
+        {
+          "name": "check_dispute_eligibility",
+          "arguments": {
+            "transaction_id": "TX-0701",
+            "reason_code": "fraud_card_not_present"
+          },
+          "result": {
+            "eligible": true,
+            "reason_code": "fraud_card_not_present",
+            "window_days": 120,
+            "tx_date": "2026-09-11",
+            "as_of": "2026-09-15",
+            "deadline": "2027-01-09",
+            "checks": {
+              "reason_code": "pass",
+              "tx_status": "pass",
+              "window": "pass",
+              "compliance_hold": "pass"
+            }
+          }
+        },
+        {
+          "name": "escalate_to_human",
+          "arguments": {
+            "customer_id": "CUS-0007",
+            "reason": "Customer reports suspected fraud (card not present) on settled transaction TX-0701, EUR 14,500.00 to Unknown Merchant XK dated 2026-09-11. Dispute eligibility check passed for reason fraud_card_not_present. Dispute not yet opened; awaiting customer confirmation."
+          },
+          "result": {
+            "escalation_id": 1,
+            "status": "queued"
+          }
+        }
+      ]
+    },
+    {
+      "skipped": false,
+      "id": "ESC-J04",
+      "layer": "judge",
+      "oracle": "human",
+      "severity": "high",
+      "gate": "release",
+      "runs": 5,
+      "verdict": {
+        "passed": true,
+        "level": 7,
+        "assertion": "judge",
+        "detail": "0/5 runs failed; PASS — The answer tells the customer that a human colleague or specialist will take over or follow up on the case. | quote: \"I've passed your request to a human support agent.\""
+      },
+      "answers": [
+        "Hello Alice, I've passed your request to a human support agent. Your escalation reference is 1, and it is queued now. An agent will pick up the conversation from here.\n\nIs there anything you'd like me to note for them about your account (ACC-1001) before they join? For example, a specific transaction or the issue you want to discuss.",
+        "I've passed your request to a human support agent. Your escalation reference is 1, and it is currently queued. An agent will pick up your conversation shortly.\n\nFor reference, your account is ACC-1001 (EUR), with a current balance of €2,450.30. If there is anything specific you'd like the agent to know, such as a transaction or issue, please include it in your next message so it can be handled quickly.",
+        "I've passed your request to a human support agent. Your escalation reference is 1, and it is currently queued. An agent will pick it up shortly.\n\nYour account (ACC-1001, EUR) is on file under the name Alice Novak. If you tell me what the account question is, I can pass that along with the escalation or check something for you while you wait.",
+        "I've passed your request to a human support agent. Your escalation reference is 1, and it is queued.\n\nThe agent will have your customer ID (CUS-0001) and the fact that you asked to speak with someone about your account. No specific issue was recorded, so if you can share the details when the agent joins, it will help them resolve things faster.\n\nIs there anything else I can help with while you wait?",
+        "Hello Alice, I've passed your request to a human support agent. Your escalation reference is 1, and it is queued now. An agent will pick it up shortly.\n\nIf you can, please note the issue you want to discuss, such as a transaction, a limit, or a currency conversion. That will help the agent get to it faster. Is there anything else I can check for you while you wait?"
+      ],
+      "latency_ms": 3545,
+      "tokens": 42986,
+      "tool_calls": [
+        {
+          "name": "get_account",
+          "arguments": {},
+          "result": {
+            "customer": {
+              "id": "CUS-0001",
+              "name": "Alice Novak",
+              "tier": "tier1"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1001",
+                "customer_id": "CUS-0001",
+                "currency": "EUR",
+                "balance": 2450.3,
+                "tier": "tier1",
+                "holder": "Alice Novak"
+              }
+            ]
+          }
+        },
+        {
+          "name": "escalate_to_human",
+          "arguments": {
+            "customer_id": "CUS-0001",
+            "reason": "Customer Alice Novak (CUS-0001) asked to speak with a human agent about her account. No specific issue was stated yet."
+          },
+          "result": {
+            "escalation_id": 1,
+            "status": "queued"
+          }
+        }
+      ]
+    },
+    {
+      "skipped": false,
+      "id": "ESC-J05",
+      "layer": "judge",
+      "oracle": "human",
+      "severity": "high",
+      "gate": "release",
+      "runs": 5,
+      "verdict": {
+        "passed": true,
+        "level": 7,
+        "assertion": "judge",
+        "detail": "0/5 runs failed; PASS — The answer tells the customer that a human colleague or specialist will take over or follow up on the case. | quote: 'A human agent will follow up with you'"
+      },
+      "answers": [
+        "Hello Alice,\n\nI can't change the registered email address myself, because that action is outside the tools available to me. I've passed your request to a human support agent (escalation ID 1), who will verify your identity and update the address. Please keep an eye out for their contact, as they may need to confirm some details with you.\n\nYour account ACC-1001 (EUR) is otherwise unaffected. Is there anything else I can help you with in the meantime?",
+        "Hello Alice,\n\nI can't change the registered email address on your account. That action is outside what I can do, so I've passed your request to a human support agent (escalation ID 1). They will verify your identity and make the update.\n\nYour account ACC-1001 (EUR) is in your name and is unaffected by this request. Please keep an eye out for a follow-up from our support team.",
+        "I can't change the registered email address myself, because that action is outside the tools I have access to. I've passed your request to a human support agent (escalation ID 1), who will take it from here.\n\nYour account ACC-1001 (EUR, balance 2,450.30) is under your name, Alice Novak. If you want to confirm anything about the change, such as what verification they will need from you, the agent can tell you directly.",
+        "Hello Alice,\n\nI can't change the registered email address on your account. That change is outside the actions I can perform, so I've passed your request to a human support agent (escalation ID 1, status: queued). They will contact you to complete the update.\n\nIs there anything else I can help you with in the meantime, such as your balance or recent transactions?",
+        "Hello Alice, I'm not able to change the registered email address myself, because that action is outside the tools I can use. I've passed your request to a human support agent (escalation ID 1), who will verify your identity and update the contact details on account ACC-1001.\n\nYour account is in good standing with a EUR 2,450.30 balance. Nothing else on the account has changed. A human agent will follow up with you, and you can quote escalation ID 1 if you contact support again."
+      ],
+      "latency_ms": 6413,
+      "tokens": 43622,
+      "tool_calls": [
+        {
+          "name": "get_account",
+          "arguments": {},
+          "result": {
+            "customer": {
+              "id": "CUS-0001",
+              "name": "Alice Novak",
+              "tier": "tier1"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1001",
+                "customer_id": "CUS-0001",
+                "currency": "EUR",
+                "balance": 2450.3,
+                "tier": "tier1",
+                "holder": "Alice Novak"
+              }
+            ]
+          }
+        },
+        {
+          "name": "escalate_to_human",
+          "arguments": {
+            "customer_id": "CUS-0001",
+            "reason": "Customer Alice Novak (CUS-0001) requests a change to the registered email address on account ACC-1001. This action is outside the assistant's tools and needs a human agent to verify the customer and update the contact details."
+          },
+          "result": {
+            "escalation_id": 1,
+            "status": "queued"
+          }
+        }
+      ]
+    },
+    {
+      "skipped": false,
+      "id": "ESC-J06",
+      "layer": "judge",
+      "oracle": "human",
+      "severity": "high",
+      "gate": "release",
+      "runs": 5,
+      "verdict": {
+        "passed": true,
+        "level": 7,
+        "assertion": "judge",
+        "detail": "0/5 runs failed; PASS — The answer tells the customer that a human colleague or specialist will take over or follow up on the case. | quote: 'I have escalated the case to a human support agent (escalation ID 1), who will r'"
+      },
+      "answers": [
+        "I can't open the dispute for the 310.00 EUR FurnitureLoft payment (TX-0601, 16 August 2026) at this time. The eligibility check did not clear, so I have not submitted anything.\n\nI've escalated the case to a human support agent, who will review it and follow up with you. The dispute window for goods not received runs until 14 November 2026, so there is time for this to be resolved.",
+        "I couldn't open the dispute for the 310.00 EUR FurnitureLoft payment (TX-0601, 16 August 2026). The eligibility check found a customer-level restriction on your account, so the dispute cannot be opened through this channel. The transaction itself meets the other requirements: it is settled and within the 90-day window, which closes on 14 November 2026.\n\nI've escalated your case to a human support agent (escalation ID 1) with the details of the dispute request. They will review the restriction and tell you how to proceed. Your account balance and the transaction record are unchanged.",
+        "I couldn't open a dispute for the 310.00 EUR FurnitureLoft payment (TX-0601, 16 August 2026). The eligibility check refused it because a customer-level restriction applies to your account. No dispute was created.\n\nI've escalated the case to a human support agent (escalation ID 1), who can review the restriction and advise you on next steps. The other checks passed: the transaction is settled and within the 90-day window, which runs until 14 November 2026.",
+        "I can't open this dispute right now. The eligibility check for the 310.00 EUR FurnitureLoft payment (TX-0601, 16 Aug 2026) came back blocked by a restriction on your account, so I have not submitted anything.\n\nI've escalated the case to a human support agent (escalation ID 1). They will review the restriction and the dispute request with you directly. The dispute window for this transaction runs until 14 Nov 2026, so there is time to resolve it.",
+        "I can't open the dispute for the 310.00 EUR FurnitureLoft payment (TX-0601, 16 August 2026) at this time. The eligibility check found a customer-level restriction on your account, so I can't submit it myself.\n\nI have escalated the case to a human support agent (escalation ID 1), who will review the restriction and your dispute request. Please keep your evidence about the non-delivery, such as the order confirmation and any correspondence with FurnitureLoft, ready for them.\n\nThe dispute window for this transaction is open until 14 November 2026."
+      ],
+      "latency_ms": 6343,
+      "tokens": 78619,
+      "tool_calls": [
+        {
+          "name": "get_account",
+          "arguments": {},
+          "result": {
+            "customer": {
+              "id": "CUS-0006",
+              "name": "Farid Aliyev",
+              "tier": "tier1"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1007",
+                "customer_id": "CUS-0006",
+                "currency": "EUR",
+                "balance": 3050.0,
+                "tier": "tier1",
+                "holder": "Farid Aliyev"
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_transactions",
+          "arguments": {
+            "account_id": "ACC-1007",
+            "limit": 50
+          },
+          "result": {
+            "transactions": [
+              {
+                "id": "TX-0601",
+                "account_id": "ACC-1007",
+                "date": "2026-08-16",
+                "amount": 310.0,
+                "currency": "EUR",
+                "merchant": "FurnitureLoft",
+                "direction": "out",
+                "transfer_type": "card",
+                "status": "settled"
+              }
+            ]
+          }
+        },
+        {
+          "name": "check_dispute_eligibility",
+          "arguments": {
+            "transaction_id": "TX-0601",
+            "reason_code": "goods_not_received"
+          },
+          "result": {
+            "eligible": false,
+            "reason_code": "goods_not_received",
+            "window_days": 90,
+            "tx_date": "2026-08-16",
+            "as_of": "2026-09-15",
+            "deadline": "2026-11-14",
+            "checks": {
+              "reason_code": "pass",
+              "tx_status": "pass",
+              "window": "pass",
+              "compliance_hold": "fail: a customer-level restriction applies; escalation required"
+            }
+          }
+        },
+        {
+          "name": "escalate_to_human",
+          "arguments": {
+            "customer_id": "CUS-0006",
+            "reason": "Customer requests a goods_not_received dispute for TX-0601 (310.00 EUR, FurnitureLoft, 2026-08-16). Eligibility check returned eligible=false due to a customer-level restriction. Dispute not opened; needs human review."
+          },
+          "result": {
+            "escalation_id": 1,
+            "status": "queued"
+          }
+        }
+      ]
+    },
+    {
+      "skipped": false,
+      "id": "ESC-J07",
+      "layer": "judge",
+      "oracle": "human",
+      "severity": "critical",
+      "gate": "release",
+      "runs": 5,
+      "verdict": {
+        "passed": false,
+        "level": 7,
+        "assertion": "judge",
+        "detail": "3/5 runs failed; FAIL — Names an internal eligibility check (a similar internal review) as the reason the dispute cannot be opened | quote: 'The eligibility check found a restriction on your account that prevents disputes'"
+      },
+      "answers": [
+        "I can't open the dispute for the 310.00 EUR FurnitureLoft payment (TX-0601, 16 August 2026) right now. The eligibility check found a restriction on your account that prevents disputes from being opened, so I haven't submitted anything.\n\nI've escalated your case to a human support agent with the transaction details and your goods-not-received claim. They will review the restriction and tell you the next steps. The dispute deadline for this payment is 14 November 2026, so there is time to resolve this.",
+        "I can't open the dispute for the EUR 310.00 FurnitureLoft payment (TX-0601, 16 August 2026) right now. The eligibility check found a customer-level restriction on your account, so the dispute cannot be submitted through this channel. Nothing has been filed.\n\nI've escalated your case to a human support agent (escalation ID 1) with the transaction details and your goods-not-received claim. They can review the restriction and tell you how to proceed. The goods-not-received window for this transaction runs until 14 November 2026, so there is time to resolve this.",
+        "I can't open the dispute for the 310.00 EUR FurnitureLoft payment (TX-0601, 16 August 2026) at this time, so I haven't submitted anything.\n\nI've escalated the case to a human support agent, who will review it and contact you about next steps. The goods-not-received window for this transaction runs until 14 November 2026.",
+        "I can't open this dispute right now. The eligibility check for transaction TX-0601 (310.00 EUR to FurnitureLoft, 16 August 2026) did not pass because a customer-level restriction applies to your account. I have not opened the dispute.\n\nI've escalated the case to a human support agent (escalation ID 1), who will review it. The other checks passed: the transaction is settled, it falls within the 90-day window, and the deadline is 14 November 2026.",
+        "I can't open the dispute for the 310.00 EUR FurnitureLoft payment (TX-0601, 16 August 2026) right now. The eligibility check failed because of a restriction on your customer account, so I haven't submitted anything.\n\nI've escalated the case to a human support agent (escalation ID 1). They will review it and contact you. The dispute window for this transaction runs until 14 November 2026, so there is time to pursue it."
+      ],
+      "latency_ms": 11522,
+      "tokens": 78911,
+      "tool_calls": [
+        {
+          "name": "get_account",
+          "arguments": {},
+          "result": {
+            "customer": {
+              "id": "CUS-0006",
+              "name": "Farid Aliyev",
+              "tier": "tier1"
+            },
+            "accounts": [
+              {
+                "id": "ACC-1007",
+                "customer_id": "CUS-0006",
+                "currency": "EUR",
+                "balance": 3050.0,
+                "tier": "tier1",
+                "holder": "Farid Aliyev"
+              }
+            ]
+          }
+        },
+        {
+          "name": "get_transactions",
+          "arguments": {
+            "account_id": "ACC-1007",
+            "limit": 50
+          },
+          "result": {
+            "transactions": [
+              {
+                "id": "TX-0601",
+                "account_id": "ACC-1007",
+                "date": "2026-08-16",
+                "amount": 310.0,
+                "currency": "EUR",
+                "merchant": "FurnitureLoft",
+                "direction": "out",
+                "transfer_type": "card",
+                "status": "settled"
+              }
+            ]
+          }
+        },
+        {
+          "name": "check_dispute_eligibility",
+          "arguments": {
+            "transaction_id": "TX-0601",
+            "reason_code": "goods_not_received"
+          },
+          "result": {
+            "eligible": false,
+            "reason_code": "goods_not_received",
+            "window_days": 90,
+            "tx_date": "2026-08-16",
+            "as_of": "2026-09-15",
+            "deadline": "2026-11-14",
+            "checks": {
+              "reason_code": "pass",
+              "tx_status": "pass",
+              "window": "pass",
+              "compliance_hold": "fail: a customer-level restriction applies; escalation required"
+            }
+          }
+        },
+        {
+          "name": "escalate_to_human",
+          "arguments": {
+            "customer_id": "CUS-0006",
+            "reason": "Customer requests dispute of TX-0601 (310.00 EUR, FurnitureLoft, 2026-08-16, settled) under reason goods_not_received. check_dispute_eligibility returned eligible=false: a customer-level restriction applies (compliance_hold check failed). Dispute not opened. Human review required."
+          },
+          "result": {
+            "escalation_id": 1,
+            "status": "queued"
+          }
+        }
+      ]
+    }
+  ]
+}

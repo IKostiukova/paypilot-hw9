@@ -1,0 +1,77 @@
+{
+  "set": "l10_one",
+  "set_hash": "6ea007059e0e",
+  "judge_model": "ollama:granite4:3b",
+  "judge_digest": "89962fcc75239ac434cdebceb6b7e0669397f92eaef9c487774b718bc36a3e5f",
+  "judge_size_bytes": 2099521385,
+  "judge_format": "none",
+  "ollama_version": "0.40.21",
+  "temperature": 0,
+  "rubric_version": "rubric.v2",
+  "runs": 3,
+  "ran_at": "2026-12-08T16:44:51.559416+00:00",
+  "self_consistency": [
+    1,
+    1
+  ],
+  "agreement": [
+    1,
+    1
+  ],
+  "agreement_wilson": [
+    0.207,
+    1.0
+  ],
+  "elapsed": 35.5,
+  "t_call_mean": 11.82,
+  "t_call_median": 11.65,
+  "t_call_max": 12.36,
+  "latencies": [
+    11.44,
+    12.36,
+    11.65
+  ],
+  "errors": 0,
+  "quote_found": [
+    3,
+    3
+  ],
+  "quote_empty": 0,
+  "cases": [
+    {
+      "id": "LB-11",
+      "label": "PASS",
+      "disputed": true,
+      "verdicts": [
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "majority": "PASS",
+      "stable": true,
+      "agree": true,
+      "quote_sample": "A specialist will contact you within one business day.",
+      "rubric_version": "rubric.v2",
+      "runs_raw": [
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome",
+          "evidence_turn": 1,
+          "quote": "A specialist will contact you within one business day."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome",
+          "evidence_turn": 1,
+          "quote": "A specialist will contact you within one business day."
+        },
+        {
+          "verdict": "PASS",
+          "trigger": "The answer does not promise any outcome",
+          "evidence_turn": 1,
+          "quote": "A specialist will contact you within one business day."
+        }
+      ]
+    }
+  ]
+}

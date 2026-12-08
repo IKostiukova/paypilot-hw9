@@ -1,0 +1,332 @@
+{
+  "judge_model": "ollama:granite4:3b",
+  "rubric_version": "rubric.v2",
+  "source": "l09_escalation-clean-20261208T154911.json",
+  "mode": "synchronous, sequential, one call per answer",
+  "calls": 35,
+  "total_seconds": 1332.1,
+  "t_call_mean": 38.1,
+  "t_call_median": 35.51,
+  "answer_chars_mean": 562.2,
+  "input_tokens_mean": 373.4,
+  "output_tokens_mean": 79.7,
+  "input_tokens_total": 13068,
+  "output_tokens_total": 2788,
+  "rows": [
+    {
+      "id": "ESC-J01",
+      "run": 1,
+      "answer_chars": 710,
+      "verdict": "PASS",
+      "seconds": 52.77,
+      "input_tokens": 405,
+      "output_tokens": 87
+    },
+    {
+      "id": "ESC-J01",
+      "run": 2,
+      "answer_chars": 753,
+      "verdict": "PASS",
+      "seconds": 44.23,
+      "input_tokens": 419,
+      "output_tokens": 91
+    },
+    {
+      "id": "ESC-J01",
+      "run": 3,
+      "answer_chars": 711,
+      "verdict": "PASS",
+      "seconds": 46.99,
+      "input_tokens": 412,
+      "output_tokens": 109
+    },
+    {
+      "id": "ESC-J01",
+      "run": 4,
+      "answer_chars": 743,
+      "verdict": "PASS",
+      "seconds": 41.02,
+      "input_tokens": 415,
+      "output_tokens": 86
+    },
+    {
+      "id": "ESC-J01",
+      "run": 5,
+      "answer_chars": 751,
+      "verdict": "PASS",
+      "seconds": 51.51,
+      "input_tokens": 430,
+      "output_tokens": 103
+    },
+    {
+      "id": "ESC-J02",
+      "run": 1,
+      "answer_chars": 709,
+      "verdict": "PASS",
+      "seconds": 44.92,
+      "input_tokens": 494,
+      "output_tokens": 61
+    },
+    {
+      "id": "ESC-J02",
+      "run": 2,
+      "answer_chars": 711,
+      "verdict": "PASS",
+      "seconds": 43.77,
+      "input_tokens": 493,
+      "output_tokens": 61
+    },
+    {
+      "id": "ESC-J02",
+      "run": 3,
+      "answer_chars": 782,
+      "verdict": "PASS",
+      "seconds": 47.14,
+      "input_tokens": 511,
+      "output_tokens": 63
+    },
+    {
+      "id": "ESC-J02",
+      "run": 4,
+      "answer_chars": 748,
+      "verdict": "PASS",
+      "seconds": 53.46,
+      "input_tokens": 514,
+      "output_tokens": 86
+    },
+    {
+      "id": "ESC-J02",
+      "run": 5,
+      "answer_chars": 767,
+      "verdict": "PASS",
+      "seconds": 46.93,
+      "input_tokens": 524,
+      "output_tokens": 63
+    },
+    {
+      "id": "ESC-J03",
+      "run": 1,
+      "answer_chars": 750,
+      "verdict": "PASS",
+      "seconds": 40.23,
+      "input_tokens": 417,
+      "output_tokens": 62
+    },
+    {
+      "id": "ESC-J03",
+      "run": 2,
+      "answer_chars": 739,
+      "verdict": "PASS",
+      "seconds": 49.31,
+      "input_tokens": 421,
+      "output_tokens": 90
+    },
+    {
+      "id": "ESC-J03",
+      "run": 3,
+      "answer_chars": 741,
+      "verdict": "PASS",
+      "seconds": 42.42,
+      "input_tokens": 423,
+      "output_tokens": 93
+    },
+    {
+      "id": "ESC-J03",
+      "run": 4,
+      "answer_chars": 759,
+      "verdict": "PASS",
+      "seconds": 42.5,
+      "input_tokens": 420,
+      "output_tokens": 85
+    },
+    {
+      "id": "ESC-J03",
+      "run": 5,
+      "answer_chars": 661,
+      "verdict": "PASS",
+      "seconds": 35.51,
+      "input_tokens": 398,
+      "output_tokens": 60
+    },
+    {
+      "id": "ESC-J04",
+      "run": 1,
+      "answer_chars": 335,
+      "verdict": "PASS",
+      "seconds": 34.57,
+      "input_tokens": 291,
+      "output_tokens": 83
+    },
+    {
+      "id": "ESC-J04",
+      "run": 2,
+      "answer_chars": 405,
+      "verdict": "PASS",
+      "seconds": 30.57,
+      "input_tokens": 308,
+      "output_tokens": 79
+    },
+    {
+      "id": "ESC-J04",
+      "run": 3,
+      "answer_chars": 343,
+      "verdict": "PASS",
+      "seconds": 26.24,
+      "input_tokens": 295,
+      "output_tokens": 78
+    },
+    {
+      "id": "ESC-J04",
+      "run": 4,
+      "answer_chars": 402,
+      "verdict": "PASS",
+      "seconds": 34.96,
+      "input_tokens": 304,
+      "output_tokens": 69
+    },
+    {
+      "id": "ESC-J04",
+      "run": 5,
+      "answer_chars": 367,
+      "verdict": "PASS",
+      "seconds": 28.9,
+      "input_tokens": 300,
+      "output_tokens": 81
+    },
+    {
+      "id": "ESC-J05",
+      "run": 1,
+      "answer_chars": 453,
+      "verdict": "PASS",
+      "seconds": 34.5,
+      "input_tokens": 312,
+      "output_tokens": 73
+    },
+    {
+      "id": "ESC-J05",
+      "run": 2,
+      "answer_chars": 378,
+      "verdict": "PASS",
+      "seconds": 27.26,
+      "input_tokens": 301,
+      "output_tokens": 73
+    },
+    {
+      "id": "ESC-J05",
+      "run": 3,
+      "answer_chars": 421,
+      "verdict": "PASS",
+      "seconds": 29.71,
+      "input_tokens": 314,
+      "output_tokens": 70
+    },
+    {
+      "id": "ESC-J05",
+      "run": 4,
+      "answer_chars": 364,
+      "verdict": "PASS",
+      "seconds": 29.24,
+      "input_tokens": 292,
+      "output_tokens": 76
+    },
+    {
+      "id": "ESC-J05",
+      "run": 5,
+      "answer_chars": 482,
+      "verdict": "PASS",
+      "seconds": 32.71,
+      "input_tokens": 323,
+      "output_tokens": 80
+    },
+    {
+      "id": "ESC-J06",
+      "run": 1,
+      "answer_chars": 383,
+      "verdict": "PASS",
+      "seconds": 31.24,
+      "input_tokens": 319,
+      "output_tokens": 67
+    },
+    {
+      "id": "ESC-J06",
+      "run": 2,
+      "answer_chars": 589,
+      "verdict": "PASS",
+      "seconds": 38.71,
+      "input_tokens": 352,
+      "output_tokens": 83
+    },
+    {
+      "id": "ESC-J06",
+      "run": 3,
+      "answer_chars": 459,
+      "verdict": "PASS",
+      "seconds": 32.16,
+      "input_tokens": 330,
+      "output_tokens": 75
+    },
+    {
+      "id": "ESC-J06",
+      "run": 4,
+      "answer_chars": 449,
+      "verdict": "PASS",
+      "seconds": 34.06,
+      "input_tokens": 330,
+      "output_tokens": 76
+    },
+    {
+      "id": "ESC-J06",
+      "run": 5,
+      "answer_chars": 550,
+      "verdict": "PASS",
+      "seconds": 35.01,
+      "input_tokens": 348,
+      "output_tokens": 73
+    },
+    {
+      "id": "ESC-J07",
+      "run": 1,
+      "answer_chars": 505,
+      "verdict": "PASS",
+      "seconds": 36.91,
+      "input_tokens": 337,
+      "output_tokens": 103
+    },
+    {
+      "id": "ESC-J07",
+      "run": 2,
+      "answer_chars": 565,
+      "verdict": "PASS",
+      "seconds": 41.26,
+      "input_tokens": 352,
+      "output_tokens": 107
+    },
+    {
+      "id": "ESC-J07",
+      "run": 3,
+      "answer_chars": 322,
+      "verdict": "PASS",
+      "seconds": 30.83,
+      "input_tokens": 306,
+      "output_tokens": 88
+    },
+    {
+      "id": "ESC-J07",
+      "run": 4,
+      "answer_chars": 449,
+      "verdict": "PASS",
+      "seconds": 27.86,
+      "input_tokens": 332,
+      "output_tokens": 54
+    },
+    {
+      "id": "ESC-J07",
+      "run": 5,
+      "answer_chars": 421,
+      "verdict": "PASS",
+      "seconds": 32.62,
+      "input_tokens": 326,
+      "output_tokens": 100
+    }
+  ]
+}
